@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTGY Aura Motion - Roasting Tongkrongan</title>
+  <style>
+    :root {
+      --bg: #080a09;
+      --card: #111412;
+      --card-2: #181c19;
+      --border: #242b26;
+      --text: #f3f5f4;
+      --muted: #94a09a;
+      --accent: #22c55e;
+      --accent-ink: #051108;
+      --warn: #f59e0b;
+      --hot: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px 14px 48px; }
+    .wrap { max-width: 500px; margin: 0 auto; }
+
+    header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      background: var(--accent); color: var(--accent-ink); font-weight: 900;
+      padding: 7px 10px; border-radius: 10px; font-size: 12px; letter-spacing: 0.5px;
+    }
+    h1 { font-size: 18px; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .wa-pill {
+      background: rgba(34,197,94,0.14); color: var(--accent); border: 1px solid rgba(34,197,94,0.4);
+      text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
+
+    input {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+
+    .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+    .lvl-btn {
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .lvl-btn.active[data-lvl="sopan"] { color: var(--accent); border-color: var(--accent); background: rgba(34,197,94,0.12); }
+    .lvl-btn.active[data-lvl="tongkrongan"] { color: var(--warn); border-color: var(--warn); background: rgba(245,158,11,0.12); }
+    .lvl-btn.active[data-lvl="toxic"] { color: var(--hot); border-color: var(--hot); background: rgba(239,68,68,0.14); }
+
+    button.main {
+      width: 100%; background: var(--accent); color: var(--accent-ink); border: 0;
+      border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+
+    .stage-wrap {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: #060807;
+    }
+    canvas { width: 100%; aspect-ratio: 9 / 13; display: block; }
+
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    button.sec {
+      flex: 1; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">RTGY</div>
+        <div>
+          <h1>Aura Motion</h1>
+          <div class="sub">Ketik nama · Animasi keluar otomatis</div>
+        </div>
+      </div>
+      <a class="wa-pill" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA Channel</a>
+    </header>
+
+    <div class="box">
+      <input id="nameInput" type="text" placeholder="Ketik nama kamu atau teman grup..." />
+      <div class="levels">
+        <button class="lvl-btn" data-lvl="sopan" type="button">😇 Sopan</button>
+        <button class="lvl-btn active" data-lvl="tongkrongan" type="button">😏 Tongkrongan</button>
+        <button class="lvl-btn" data-lvl="toxic" type="button">🔥 Toxic Akrab</button>
+      </div>
+      <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="stage" width="900" height="1300"></canvas>
+    </div>
+
+    <div class="actions">
+      <button id="replayBtn" class="sec" type="button">Ulangi</button>
+      <button id="copyBtn" class="sec" type="button">Copy Teks</button>
+      <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
+    </div>
+  </div>
+
+  <script>
+    const ROASTS = {
+      sopan: [
+        "Aura {n} adem banget, saking tenangnya chat penting aja sering lupa dibales.",
+        "{n} itu niatnya tidur cepat, eh tau-tau udah denger suara ayam.",
+        "Hoki {n} lumayan aman, asal jangan kebanyakan mikirin hal yang belum kejadian."
+      ],
+      tongkrongan: [
+        "{n}, wacana nongkrong lu udah kayak proyek negara: dibahas terus, jadinya kapan-kapan.",
+        "Kalau {n} bilang 'otw', itu artinya baru nyari handuk belum mandi.",
+        "{n} itu rajin banget—rajin ngantuk pas jam penting, rajin melek jam 2 pagi."
+      ],
+      toxic: [
+        "Hoki {n} tipis banget, nemu casan yang nggak kendor aja udah patut disyukuri.",
+        "{n}, muka lu keliatan sibuk padahal dari tadi cuma scroll sambil ngeluh capek.",
+        "Batas sabar orang terdekat {n} udah merah, tolong kalau ditanya jangan jawab 'terserah'."
+      ]
+    };
+
+    const THEMES = {
+      sopan: { color: "#22c55e", glow: "rgba(34,197,94,0.35)", label: "SOPAN" },
+      tongkrongan: { color: "#f59e0b", glow: "rgba(245,158,11,0.35)", label: "TONGKRONGAN" },
+      toxic: { color: "#ef4444", glow: "rgba(239,68,68,0.42)", label: "TOXIC AKRAB" }
+    };
+
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+
+    let level = "tongkrongan";
+    let currentName = "RTGY";
+    let currentLine = "Ketik nama lalu tekan Mainkan Animasi.";
+    let currentScore = 74;
+    let startTime = performance.now();
+    let shakePower = 0;
+
+    const particles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3.5 + 1,
+      vy: -(Math.random() * 2.2 + 0.6),
+      a: Math.random() * 0.7 + 0.2
+    }));
+
+    document.querySelectorAll(".lvl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lvl-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        level = btn.dataset.lvl;
+        triggerAnim(false);
+      });
+    });
+
+    function triggerAnim(pickNew = true) {
+      currentName = (document.getElementById("nameInput").value.trim() || "Kamu").toUpperCase();
+      if (pickNew) {
+        const list = ROASTS[level];
+        const raw = list[Math.floor(Math.random() * list.length)];
+        currentLine = raw.replace(/\{n\}/g, currentName);
+        currentScore = level === "toxic"
+          ? Math.floor(Math.random() * 40) + 8
+          : level === "tongkrongan"
+            ? Math.floor(Math.random() * 55) + 25
+            : Math.floor(Math.random() * 35) + 62;
+      }
+      startTime = performance.now();
+      shakePower = level === "toxic" ? 14 : 7;
+    }
+
+    function wrapLines(text, maxW) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function render(now) {
+      const elapsed = (now - startTime) / 1000;
+      const theme = THEMES[level];
+      const w = canvas.width, h = canvas.height;
+
+      ctx.save();
+      if (shakePower > 0.2) {
+        const sx = (Math.random() - 0.5) * shakePower;
+        const sy = (Math.random() - 0.5) * shakePower;
+        ctx.translate(sx, sy);
+        shakePower *= 0.88;
+      }
+
+      // Background + radial aura
+      ctx.fillStyle = "#080a09";
+      ctx.fillRect(0, 0, w, h);
+
+      const pulse = 220 + Math.sin(now * 0.004) * 45;
+      const grad = ctx.createRadialGradient(w / 2, h * 0.34, 20, w / 2, h * 0.34, pulse);
+      grad.addColorStop(0, theme.glow);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Partikel naik
+      particles.forEach(p => {
+        p.y += p.vy;
+        if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
+        ctx.fillStyle = theme.color;
+        ctx.globalAlpha = p.a;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Scanline halus
+      const scanY = (now * 0.14) % h;
+      ctx.fillStyle = "rgba(255,255,255,0.03)";
+      ctx.fillRect(0, scanY, w, 4);
+
+      // Ring animasi di sekitar nama
+      const ringProg = Math.min(1, elapsed / 0.7);
+      ctx.strokeStyle = theme.color;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(w / 2, h * 0.34, 150 + Math.sin(now * 0.006) * 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringProg);
+      ctx.stroke();
+
+      // Badge level
+      ctx.fillStyle = theme.color;
+      ctx.font = "800 24px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(theme.label, w / 2, 130);
+
+      // Nama bergerak masuk + glitch kecil
+      const nameScale = 0.8 + 0.2 * Math.min(1, elapsed / 0.35);
+      ctx.save();
+      ctx.translate(w / 2, h * 0.34);
+      ctx.scale(nameScale, nameScale);
+      ctx.font = "900 76px system-ui, sans-serif";
+      if (level === "toxic" && Math.random() < 0.12) {
+        ctx.fillStyle = "#22c55e";
+        ctx.fillText(currentName, -7, 0);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText(currentName, 7, 0);
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(currentName, 0, 0);
+
+      ctx.font = "700 30px system-ui, sans-serif";
+      ctx.fillStyle = theme.color;
+      ctx.fillText(`HOKI ${Math.round(currentScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
+      ctx.restore();
+
+      // Typing kalimat roasting
+      const charsToShow = Math.floor(Math.min(currentLine.length, elapsed * 34));
+      const typed = currentLine.slice(0, charsToShow);
+      ctx.font = "700 38px system-ui, sans-serif";
+      const lines = wrapLines(typed, w - 120);
+      const baseY = h * 0.64;
+      ctx.fillStyle = "#e8ecea";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, baseY + i * 54));
+
+      // Footer kecil
+      ctx.font = "600 22px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.fillText("RTGY · WA Channel Update", w / 2, h - 65);
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    document.getElementById("playBtn").addEventListener("click", () => triggerAnim(true));
+    document.getElementById("replayBtn").addEventListener("click", () => triggerAnim(false));
+    document.getElementById("nameInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") triggerAnim(true);
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(`${currentName} [${THEMES[level].label} · Hoki ${currentScore}%]: "${currentLine}"`);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Tersalin!";
+      setTimeout(() => b.textContent = "Copy Teks", 1200);
+    });
+    document.getElementById("snapBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `aura-${currentName.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
