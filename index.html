@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RTGY Aura Motion - Roasting Tongkrongan</title>
+  <title>RTGY Aura Motion</title>
   <style>
     :root {
       --bg: #080a09;
@@ -12,10 +12,11 @@
       --border: #242b26;
       --text: #f3f5f4;
       --muted: #94a09a;
-      --accent: #22c55e;
-      --accent-ink: #051108;
-      --warn: #f59e0b;
-      --hot: #ef4444;
+      --accent: #ef4444;
+      --accent-ink: #fff5f5;
+      --wa: #22c55e;
+      --gold: #f59e0b;
+      --dev: #38bdf8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -31,7 +32,7 @@
     h1 { font-size: 18px; }
     .sub { font-size: 11px; color: var(--muted); }
     .wa-pill {
-      background: rgba(34,197,94,0.14); color: var(--accent); border: 1px solid rgba(34,197,94,0.4);
+      background: rgba(34,197,94,0.14); color: var(--wa); border: 1px solid rgba(34,197,94,0.4);
       text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px;
       white-space: nowrap;
     }
@@ -41,25 +42,56 @@
       border-radius: 18px; padding: 14px; margin-bottom: 12px;
     }
 
+    /* Auth Tabs */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
       color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none;
+      margin-bottom: 10px;
     }
     input:focus { border-color: var(--accent); }
 
-    .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
-    .lvl-btn {
-      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 12px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .check-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      font-size: 12px; color: var(--muted); cursor: pointer;
     }
-    .lvl-btn.active[data-lvl="sopan"] { color: var(--accent); border-color: var(--accent); background: rgba(34,197,94,0.12); }
-    .lvl-btn.active[data-lvl="tongkrongan"] { color: var(--warn); border-color: var(--warn); background: rgba(245,158,11,0.12); }
-    .lvl-btn.active[data-lvl="toxic"] { color: var(--hot); border-color: var(--hot); background: rgba(239,68,68,0.14); }
+    .check-row input { width: auto; margin: 0; accent-color: var(--accent); }
 
     button.main {
       width: 100%; background: var(--accent); color: var(--accent-ink); border: 0;
       border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
     }
+    .err { color: #fca5a5; font-size: 12px; margin-top: 8px; min-height: 16px; }
+
+    /* Profile Bar */
+    .profile-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    .p-info strong { font-size: 14px; display: block; }
+    .p-info small { font-size: 11px; color: var(--muted); }
+    .role-badge {
+      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+      letter-spacing: 0.4px; margin-left: 6px; vertical-align: middle;
+    }
+    .role-member { background: rgba(148,160,154,0.18); color: #cbd5e1; border: 1px solid rgba(148,160,154,0.35); }
+    .role-premium { background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.45); }
+    .role-dev { background: rgba(56,189,248,0.16); color: var(--dev); border: 1px solid rgba(56,189,248,0.5); }
+
+    .p-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-xs {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .btn-xs.dev { color: var(--dev); border-color: rgba(56,189,248,0.4); }
 
     .stage-wrap {
       position: relative; border-radius: 18px; overflow: hidden;
@@ -72,6 +104,13 @@
       flex: 1; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+
+    .dev-panel {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3);
+      font-size: 12px; line-height: 1.5;
+    }
+    .dev-panel strong { color: var(--dev); }
   </style>
 </head>
 <body>
@@ -87,93 +126,266 @@
       <a class="wa-pill" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA Channel</a>
     </header>
 
-    <div class="box">
-      <input id="nameInput" type="text" placeholder="Ketik nama kamu atau teman grup..." />
-      <div class="levels">
-        <button class="lvl-btn" data-lvl="sopan" type="button">😇 Sopan</button>
-        <button class="lvl-btn active" data-lvl="tongkrongan" type="button">😏 Tongkrongan</button>
-        <button class="lvl-btn" data-lvl="toxic" type="button">🔥 Toxic Akrab</button>
+    <!-- AUTH SCREEN (DAFTAR / LOGIN) -->
+    <div id="authScreen" class="box">
+      <div class="tabs">
+        <button id="tabDaftar" class="tab-btn active" type="button">DAFTAR DULU</button>
+        <button id="tabLogin" class="tab-btn" type="button">LOGIN</button>
       </div>
-      <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
+
+      <div id="nameWrap">
+        <label for="authName">Nama Panggilan</label>
+        <input id="authName" type="text" placeholder="Contoh: Budi, Ujang..." />
+      </div>
+
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" placeholder="nama@email.com" />
+
+      <label for="authPass">Password</label>
+      <input id="authPass" type="password" placeholder="Minimal 4 karakter" />
+
+      <label class="check-row">
+        <input id="rememberMe" type="checkbox" checked />
+        Save login (otomatis masuk lain kali)
+      </label>
+
+      <button id="authSubmit" class="main" type="button">Daftar &amp; Masuk</button>
+      <div id="authErr" class="err"></div>
     </div>
 
-    <div class="stage-wrap">
-      <canvas id="stage" width="900" height="1300"></canvas>
-    </div>
+    <!-- MAIN APP -->
+    <div id="appScreen" style="display:none;">
+      <div class="profile-bar">
+        <div class="p-info">
+          <strong id="pName">- <span id="pBadge" class="role-badge role-member">MEMBER</span></strong>
+          <small id="pMeta">Level 1 · 0 XP</small>
+        </div>
+        <div class="p-actions">
+          <button id="devBtn" class="btn-xs dev" type="button" style="display:none;">Dev</button>
+          <button id="logoutBtn" class="btn-xs" type="button">Logout</button>
+        </div>
+      </div>
 
-    <div class="actions">
-      <button id="replayBtn" class="sec" type="button">Ulangi</button>
-      <button id="copyBtn" class="sec" type="button">Copy Teks</button>
-      <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
+      <div id="devPanel" class="box dev-panel">
+        <strong>Panel Developer (Tuan Rumah Web)</strong>
+        <div id="devStats" style="margin-top:4px;color:var(--muted);"></div>
+        <div class="actions" style="margin-top:8px;">
+          <button id="devUpgradeBtn" class="sec" type="button">Simulasi Premium</button>
+          <button id="devResetBtn" class="sec" type="button">Reset Semua Akun</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <input id="nameInput" type="text" placeholder="Ketik nama kamu atau teman grup..." />
+        <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="stage" width="900" height="1300"></canvas>
+      </div>
+
+      <div class="actions">
+        <button id="replayBtn" class="sec" type="button">Ulangi</button>
+        <button id="copyBtn" class="sec" type="button">Copy Teks</button>
+        <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const ROASTS = {
-      sopan: [
-        "Aura {n} adem banget, saking tenangnya chat penting aja sering lupa dibales.",
-        "{n} itu niatnya tidur cepat, eh tau-tau udah denger suara ayam.",
-        "Hoki {n} lumayan aman, asal jangan kebanyakan mikirin hal yang belum kejadian."
-      ],
-      tongkrongan: [
-        "{n}, wacana nongkrong lu udah kayak proyek negara: dibahas terus, jadinya kapan-kapan.",
-        "Kalau {n} bilang 'otw', itu artinya baru nyari handuk belum mandi.",
-        "{n} itu rajin banget—rajin ngantuk pas jam penting, rajin melek jam 2 pagi."
-      ],
-      toxic: [
-        "Hoki {n} tipis banget, nemu casan yang nggak kendor aja udah patut disyukuri.",
-        "{n}, muka lu keliatan sibuk padahal dari tadi cuma scroll sambil ngeluh capek.",
-        "Batas sabar orang terdekat {n} udah merah, tolong kalau ditanya jangan jawab 'terserah'."
-      ]
-    };
+    const DEV_EMAIL = "arikstor999@gmail.com";
+    const DEV_NAME = "ARIK[TGY]";
+    const USERS_KEY = "rtgy_users_v1";
+    const SESSION_KEY = "rtgy_session_v1";
 
-    const THEMES = {
-      sopan: { color: "#22c55e", glow: "rgba(34,197,94,0.35)", label: "SOPAN" },
-      tongkrongan: { color: "#f59e0b", glow: "rgba(245,158,11,0.35)", label: "TONGKRONGAN" },
-      toxic: { color: "#ef4444", glow: "rgba(239,68,68,0.42)", label: "TOXIC AKRAB" }
-    };
+    const LINES = [
+      "{n}, wacana lu udah kayak proyek negara—dibahas terus, jadinya kagak, monyet.",
+      "Hoki {n} tipis banget anjing, nemu casan yang kagak kendor aja udah kayak menang lotre.",
+      "Kalau {n} bilang 'otw', itu artinya baru nyari handuk belum mandi, nyet.",
+      "{n}, muka lu keliatan sibuk banget padahal dari tadi cuma scroll sambil ngeluh capek, goblog.",
+      "Batas sabar grup udah merah buat {n}, ditanya malah jawab 'terserah' mulu, anjir.",
+      "{n} itu rajin banget—rajin ngantuk pas jam penting, rajin melek jam 2 pagi, kocak.",
+      "Otak {n} kayak sinyal di kampung anjing, pas lagi dibutuhin malah ilang.",
+      "{n}, gaya lu udah kayak bos besar padahal saldo masih mikir dua kali buat beli es teh, nyet.",
+      "Kalau nyari yang paling jago bikin alasan, {n} juara bertahan tanpa perlu tanding, monyet.",
+      "Masa depan {n} sebenernya cerah, cuma ketutupan hobi nunda sama tidur siang kelewatan, goblog.",
+      "{n} itu tipe orang yang ngomong 'hemat' tapi tiap malam pesen makan online, anjing.",
+      "Chat penting kagak dibales, giliran ada gosip {n} paling depan, dasar monyet.",
+      "Hati-hati kalau {n} udah bilang 'tenang aja', biasanya malah makin ribet, nyet.",
+      "{n}, badan lu udah kayak batu di kasur—susah gerak kecuali pas diajak makan gratis.",
+      "Dompet {n} sama kesabaran orang sekitar punya kesamaan: sama-sama udah kritis, anjir.",
+      "Kalau {n} jadi alarm, dunia pasti udah telat semua gara-gara kebanyakan snooze, goblog.",
+      "{n} ngakunya gabut, padahal kerjaan numpuk udah kayak cucian seminggu kagak disentuh.",
+      "Niat {n} buat berubah cuma bertahan 15 menit, abis itu balik rebahan lagi, monyet.",
+      "{n}, lu itu bukti nyata kalau kebanyakan wacana bisa bikin umur nambah tanpa hasil, nyet.",
+      "Aura {n} hari ini suram banget anjing, mending tidur lagi daripada bikin masalah baru."
+    ];
 
+    const TAGS = ["RAW MODE", "NO FILTER", "AKRAB PARAH", "KELEWAT JELAS"];
+
+    let authMode = "daftar";
+    let currentUser = null;
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("tabDaftar").classList.toggle("active", mode === "daftar");
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("nameWrap").style.display = mode === "daftar" ? "block" : "none";
+      document.getElementById("authSubmit").textContent = mode === "daftar" ? "Daftar & Masuk" : "Masuk";
+      document.getElementById("authErr").textContent = "";
+    }
+
+    document.getElementById("tabDaftar").addEventListener("click", () => setAuthMode("daftar"));
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthMode("login"));
+
+    function updateProfileUI() {
+      if (!currentUser) return;
+      const isDev = currentUser.role === "developer";
+      const isPrem = currentUser.role === "premium";
+      const badgeClass = isDev ? "role-dev" : isPrem ? "role-premium" : "role-member";
+      const badgeText = isDev ? "DEVELOPER" : isPrem ? "PREMIUM" : "MEMBER";
+      const level = isDev ? 99 : Math.floor((currentUser.xp || 0) / 30) + 1;
+
+      document.getElementById("pName").innerHTML =
+        `${currentUser.name} <span class="role-badge ${badgeClass}">${badgeText}</span>`;
+      document.getElementById("pMeta").textContent =
+        isDev
+          ? `Level 99 · Tuan Rumah Web · ${currentUser.email}`
+          : `Level ${level} · ${currentUser.xp || 0} XP · ${currentUser.email}`;
+
+      document.getElementById("devBtn").style.display = isDev ? "inline-flex" : "none";
+      document.getElementById("devStats").textContent =
+        `Total akun terdaftar di perangkat ini: ${Object.keys(getUsers()).length}`;
+    }
+
+    function enterApp(user, remember) {
+      currentUser = user;
+      if (remember) localStorage.setItem(SESSION_KEY, user.email);
+      else localStorage.removeItem(SESSION_KEY);
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+      updateProfileUI();
+    }
+
+    document.getElementById("authSubmit").addEventListener("click", () => {
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value.trim();
+      const nameInput = document.getElementById("authName").value.trim();
+      const remember = document.getElementById("rememberMe").checked;
+      const err = document.getElementById("authErr");
+
+      if (!email || !email.includes("@")) { err.textContent = "Masukkan email yang valid."; return; }
+      if (pass.length < 4) { err.textContent = "Password minimal 4 karakter."; return; }
+
+      const users = getUsers();
+      const isDevEmail = email === DEV_EMAIL;
+
+      if (authMode === "daftar") {
+        if (users[email]) { err.textContent = "Email sudah terdaftar. Silakan pindah ke tab LOGIN."; return; }
+        users[email] = {
+          email,
+          pass,
+          name: isDevEmail ? DEV_NAME : (nameInput || email.split("@")[0]),
+          role: isDevEmail ? "developer" : "member",
+          xp: isDevEmail ? 9999 : 0
+        };
+        saveUsers(users);
+        enterApp(users[email], remember);
+      } else {
+        const found = users[email];
+        if (!found) { err.textContent = "Akun belum terdaftar. Silakan DAFTAR DULU."; return; }
+        if (found.pass !== pass) { err.textContent = "Password salah."; return; }
+        if (isDevEmail) {
+          found.name = DEV_NAME;
+          found.role = "developer";
+          saveUsers(users);
+        }
+        enterApp(found, remember);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("devPanel").style.display = "none";
+      document.getElementById("appScreen").style.display = "none";
+      document.getElementById("authScreen").style.display = "block";
+    });
+
+    document.getElementById("devBtn").addEventListener("click", () => {
+      const p = document.getElementById("devPanel");
+      p.style.display = p.style.display === "block" ? "none" : "block";
+      updateProfileUI();
+    });
+
+    document.getElementById("devUpgradeBtn").addEventListener("click", () => {
+      if (!currentUser) return;
+      const users = getUsers();
+      Object.values(users).forEach(u => {
+        if (u.email !== DEV_EMAIL) u.role = u.role === "premium" ? "member" : "premium";
+      });
+      saveUsers(users);
+      updateProfileUI();
+    });
+
+    document.getElementById("devResetBtn").addEventListener("click", () => {
+      localStorage.removeItem(USERS_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    // Auto-login jika Save Login aktif sebelumnya
+    (function autoLogin() {
+      const savedEmail = localStorage.getItem(SESSION_KEY);
+      if (!savedEmail) return;
+      const users = getUsers();
+      if (users[savedEmail]) enterApp(users[savedEmail], true);
+    })();
+
+    // --- CANVAS ANIMATION ---
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
 
-    let level = "tongkrongan";
     let currentName = "RTGY";
+    let currentTag = TAGS[0];
     let currentLine = "Ketik nama lalu tekan Mainkan Animasi.";
-    let currentScore = 74;
+    let currentScore = 19;
     let startTime = performance.now();
     let shakePower = 0;
 
-    const particles = Array.from({ length: 42 }, () => ({
+    const particles = Array.from({ length: 44 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       r: Math.random() * 3.5 + 1,
-      vy: -(Math.random() * 2.2 + 0.6),
+      vy: -(Math.random() * 2.4 + 0.7),
       a: Math.random() * 0.7 + 0.2
     }));
-
-    document.querySelectorAll(".lvl-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".lvl-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        level = btn.dataset.lvl;
-        triggerAnim(false);
-      });
-    });
 
     function triggerAnim(pickNew = true) {
       currentName = (document.getElementById("nameInput").value.trim() || "Kamu").toUpperCase();
       if (pickNew) {
-        const list = ROASTS[level];
-        const raw = list[Math.floor(Math.random() * list.length)];
+        const raw = LINES[Math.floor(Math.random() * LINES.length)];
         currentLine = raw.replace(/\{n\}/g, currentName);
-        currentScore = level === "toxic"
-          ? Math.floor(Math.random() * 40) + 8
-          : level === "tongkrongan"
-            ? Math.floor(Math.random() * 55) + 25
-            : Math.floor(Math.random() * 35) + 62;
+        currentTag = TAGS[Math.floor(Math.random() * TAGS.length)];
+        currentScore = Math.floor(Math.random() * 42) + 6;
+
+        // Tambah XP user saat main
+        if (currentUser && currentUser.role !== "developer") {
+          const users = getUsers();
+          currentUser.xp = (currentUser.xp || 0) + 10;
+          users[currentUser.email] = currentUser;
+          saveUsers(users);
+          updateProfileUI();
+        }
       }
       startTime = performance.now();
-      shakePower = level === "toxic" ? 14 : 7;
+      shakePower = 13;
     }
 
     function wrapLines(text, maxW) {
@@ -191,33 +403,29 @@
 
     function render(now) {
       const elapsed = (now - startTime) / 1000;
-      const theme = THEMES[level];
       const w = canvas.width, h = canvas.height;
+      const accent = currentUser?.role === "developer" ? "#38bdf8" : currentUser?.role === "premium" ? "#f59e0b" : "#ef4444";
 
       ctx.save();
       if (shakePower > 0.2) {
-        const sx = (Math.random() - 0.5) * shakePower;
-        const sy = (Math.random() - 0.5) * shakePower;
-        ctx.translate(sx, sy);
+        ctx.translate((Math.random() - 0.5) * shakePower, (Math.random() - 0.5) * shakePower);
         shakePower *= 0.88;
       }
 
-      // Background + radial aura
       ctx.fillStyle = "#080a09";
       ctx.fillRect(0, 0, w, h);
 
       const pulse = 220 + Math.sin(now * 0.004) * 45;
       const grad = ctx.createRadialGradient(w / 2, h * 0.34, 20, w / 2, h * 0.34, pulse);
-      grad.addColorStop(0, theme.glow);
+      grad.addColorStop(0, currentUser?.role === "developer" ? "rgba(56,189,248,0.38)" : currentUser?.role === "premium" ? "rgba(245,158,11,0.38)" : "rgba(239,68,68,0.42)");
       grad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Partikel naik
       particles.forEach(p => {
         p.y += p.vy;
         if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-        ctx.fillStyle = theme.color;
+        ctx.fillStyle = accent;
         ctx.globalAlpha = p.a;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -225,32 +433,28 @@
       });
       ctx.globalAlpha = 1;
 
-      // Scanline halus
       const scanY = (now * 0.14) % h;
       ctx.fillStyle = "rgba(255,255,255,0.03)";
       ctx.fillRect(0, scanY, w, 4);
 
-      // Ring animasi di sekitar nama
       const ringProg = Math.min(1, elapsed / 0.7);
-      ctx.strokeStyle = theme.color;
+      ctx.strokeStyle = accent;
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.arc(w / 2, h * 0.34, 150 + Math.sin(now * 0.006) * 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringProg);
       ctx.stroke();
 
-      // Badge level
-      ctx.fillStyle = theme.color;
+      ctx.fillStyle = accent;
       ctx.font = "800 24px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(theme.label, w / 2, 130);
+      ctx.fillText(currentTag, w / 2, 130);
 
-      // Nama bergerak masuk + glitch kecil
       const nameScale = 0.8 + 0.2 * Math.min(1, elapsed / 0.35);
       ctx.save();
       ctx.translate(w / 2, h * 0.34);
       ctx.scale(nameScale, nameScale);
       ctx.font = "900 76px system-ui, sans-serif";
-      if (level === "toxic" && Math.random() < 0.12) {
+      if (Math.random() < 0.12) {
         ctx.fillStyle = "#22c55e";
         ctx.fillText(currentName, -7, 0);
         ctx.fillStyle = "#38bdf8";
@@ -260,8 +464,49 @@
       ctx.fillText(currentName, 0, 0);
 
       ctx.font = "700 30px system-ui, sans-serif";
-      ctx.fillStyle = theme.color;
+      ctx.fillStyle = accent;
       ctx.fillText(`HOKI ${Math.round(currentScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
+      ctx.restore();
+
+      const charsToShow = Math.floor(Math.min(currentLine.length, elapsed * 34));
+      const typed = currentLine.slice(0, charsToShow);
+      ctx.font = "700 38px system-ui, sans-serif";
+      const lines = wrapLines(typed, w - 120);
+      const baseY = h * 0.64;
+      ctx.fillStyle = "#e8ecea";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, baseY + i * 54));
+
+      ctx.font = "600 22px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.fillText("RTGY · WA Channel Update", w / 2, h - 65);
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    document.getElementById("playBtn").addEventListener("click", () => triggerAnim(true));
+    document.getElementById("replayBtn").addEventListener("click", () => triggerAnim(false));
+    document.getElementById("nameInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") triggerAnim(true);
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(`${currentName} [Hoki ${currentScore}%]: "${currentLine}"`);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Tersalin!";
+      setTimeout(() => b.textContent = "Copy Teks", 1200);
+    });
+    document.getElementById("snapBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `aura-${currentName.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
+d(currentScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
       ctx.restore();
 
       // Typing kalimat roasting
