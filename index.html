@@ -18,7 +18,6 @@
       --glow: rgba(239, 68, 68, 0.35);
     }
 
-    /* Tema per level akun */
     body[data-tier="premium"] {
       --accent: #f59e0b;
       --accent-ink: #140d02;
@@ -36,7 +35,6 @@
     body { background: var(--bg); color: var(--text); padding: 14px 14px 82px; }
     .wrap { max-width: 520px; margin: 0 auto; }
 
-    /* Header ala RIKTECNOLOGY */
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
@@ -46,7 +44,7 @@
       background: var(--wa); color: #051309; font-weight: 900; font-size: 12px;
       padding: 7px 10px; border-radius: 10px; letter-spacing: 0.6px; flex-shrink: 0;
     }
-    body[data-tier="premium"] .logo { background: var(--accent); color: var(--accent-ink); }
+    body[data-tier="premium"] .logo,
     body[data-tier="developer"] .logo { background: var(--accent); color: var(--accent-ink); }
     .brand-title { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; }
     .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -65,8 +63,9 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-    body[data-tier="premium"] .box { box-shadow: 0 0 0 1px rgba(245,158,11,0.12); }
-    body[data-tier="developer"] .box { box-shadow: 0 0 24px rgba(56,189,248,0.08); }
+    .box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .box-head h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.3px; }
+    .box-head small { font-size: 11px; color: var(--muted); }
 
     /* Auth */
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -76,15 +75,16 @@
     }
     .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     input, textarea, select {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 13px; border-radius: 12px; font-size: 13px; outline: none;
+      color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 13px; outline: none;
       margin-bottom: 10px;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); }
     textarea { min-height: 82px; resize: vertical; }
 
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; cursor: pointer; }
     .check-row input { width: auto; margin: 0; accent-color: var(--accent); }
 
@@ -95,7 +95,6 @@
     }
     .err { color: #fca5a5; font-size: 12px; min-height: 16px; margin-top: 6px; }
 
-    /* Profile bar */
     .prof {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
@@ -108,7 +107,6 @@
       border-radius: 9px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
-    /* Views */
     .view { display: none; }
     .view.active { display: block; }
 
@@ -118,34 +116,33 @@
     }
     canvas { width: 100%; aspect-ratio: 9 / 13; display: block; }
 
-    .actions { display: flex; gap: 8px; margin-top: 10px; }
-    button.sec {
-      flex: 1; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    button.sec, a.sec-link {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* Jelajah list */
     .list { display: flex; flex-direction: column; gap: 8px; }
     .card-item {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
       cursor: pointer;
     }
     .card-item p { font-size: 12px; line-height: 1.4; }
     .card-item span { font-size: 10px; color: var(--accent); font-weight: 800; flex-shrink: 0; }
 
-    /* Dev panel */
     .dev-box { display: none; border-color: var(--accent); }
     .dev-box h3 { font-size: 14px; color: var(--accent); margin-bottom: 8px; }
 
-    /* Bottom Nav */
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: rgba(8, 10, 9, 0.96); border-top: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
     .nav-inner {
-      max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);
+      max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr);
       padding: 6px 8px 10px; gap: 6px;
     }
     .nav-btn {
@@ -207,7 +204,7 @@
         </div>
       </div>
 
-      <!-- Panel Developer (ARIK[TGY]) -->
+      <!-- Panel Developer -->
       <div id="devPanel" class="box dev-box">
         <h3>Panel Developer · ARIK[TGY]</h3>
         <div id="devInfo" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
@@ -218,16 +215,41 @@
           <option value="premium">PREMIUM (Gold)</option>
           <option value="developer">DEVELOPER</option>
         </select>
-        <div class="actions">
+        <div class="actions-2">
           <button id="devApplyRole" class="sec" type="button">Simpan Tier</button>
           <button id="devResetAll" class="sec" type="button">Reset Akun</button>
         </div>
       </div>
 
-      <!-- MENU 1: BERANDA -->
+      <!-- MENU 1: BERANDA (BEDA KOLOM) -->
       <section id="view-home" class="view active">
+        <!-- Kolom 1: Kontrol & Mode -->
         <div class="box">
-          <input id="targetName" type="text" placeholder="Ketik nama yang mau di-animasi..." />
+          <div class="box-head">
+            <h2>KOLOM 1 · KONTROL</h2>
+            <small id="sfxStatus">SFX: OFF</small>
+          </div>
+
+          <div class="grid2">
+            <div>
+              <label for="playMode">Mode</label>
+              <select id="playMode">
+                <option value="solo">Solo (1 Nama)</option>
+                <option value="vs">VS Arena (2 Nama)</option>
+              </select>
+            </div>
+            <div>
+              <label for="dialect">Logat</label>
+              <select id="dialect">
+                <option value="indo">Indo Santai</option>
+                <option value="bodor">Bodor Sunda-Banten</option>
+              </select>
+            </div>
+          </div>
+
+          <input id="targetName" type="text" placeholder="Nama utama (contoh: Budi)..." />
+          <input id="enemyName" type="text" placeholder="Nama lawan VS (contoh: Ken)..." style="display:none;" />
+
           <div id="motionRow" style="display:none;">
             <label for="motionStyle">Gaya Animasi</label>
             <select id="motionStyle">
@@ -236,29 +258,43 @@
               <option value="pulse">Host Pulse</option>
             </select>
           </div>
+
+          <div class="actions-2" style="margin-top:0;margin-bottom:10px;">
+            <button id="sfxBtn" class="sec" type="button">Toggle SFX</button>
+            <button id="replayBtn" class="sec" type="button">Ulangi Animasi</button>
+          </div>
+
           <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
         </div>
 
-        <div class="stage-wrap">
-          <canvas id="stage" width="900" height="1300"></canvas>
-        </div>
-
-        <div class="actions">
-          <button id="replayBtn" class="sec" type="button">Ulangi</button>
-          <button id="copyBtn" class="sec" type="button">Copy Teks</button>
-          <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
-        </div>
-      </section>
-
-      <!-- MENU 2: JELAJAH -->
-      <section id="view-explore" class="view">
+        <!-- Kolom 2: Stage Canvas -->
         <div class="box">
-          <input id="searchLine" type="text" placeholder="Cari kalimat atau kata kunci..." />
-          <div id="lineList" class="list"></div>
+          <div class="box-head">
+            <h2>KOLOM 2 · STAGE</h2>
+            <small>Live Canvas</small>
+          </div>
+          <div class="stage-wrap">
+            <canvas id="stage" width="900" height="1300"></canvas>
+          </div>
+          <div class="actions">
+            <button id="copyBtn" class="sec" type="button">Copy</button>
+            <a id="waShareLink" class="sec-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Share WA</a>
+            <button id="snapBtn" class="sec" type="button">Simpan</button>
+            <button id="quickAgain" class="sec" type="button">Acak</button>
+          </div>
+        </div>
+
+        <!-- Kolom 3: Riwayat Lokal -->
+        <div class="box">
+          <div class="box-head">
+            <h2>KOLOM 3 · KORBAN TERAKHIR</h2>
+            <button id="clearHistBtn" class="btn-xs" type="button">Hapus</button>
+          </div>
+          <div id="histList" class="list"></div>
         </div>
       </section>
 
-      <!-- MENU 3: REQUEST -->
+      <!-- MENU 2: REQUEST -->
       <section id="view-request" class="view">
         <div class="box">
           <label for="reqText">Request Nama / Ide Kalimat</label>
@@ -271,11 +307,10 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
+  <!-- BOTTOM NAV (2 MENU) -->
   <nav id="bottomNav" class="bottom" style="display:none;">
     <div class="nav-inner">
       <button class="nav-btn active" data-v="view-home"><span>🏠</span>Beranda</button>
-      <button class="nav-btn" data-v="view-explore"><span>🔍</span>Jelajah</button>
       <button class="nav-btn" data-v="view-request"><span>➕</span>Request</button>
     </div>
   </nav>
@@ -283,39 +318,71 @@
   <script>
     const DEV_EMAIL = "arikstor999@gmail.com";
     const DEV_NAME = "ARIK[TGY]";
-    const USERS_KEY = "rtgy_users_v2";
-    const SESSION_KEY = "rtgy_session_v2";
-    const REQ_KEY = "rtgy_requests_v2";
+    const USERS_KEY = "rtgy_users_v3";
+    const SESSION_KEY = "rtgy_session_v3";
+    const REQ_KEY = "rtgy_requests_v3";
+    const HIST_KEY = "rtgy_history_v3";
 
-    const LINES = [
-      "{n}, wacana lu udah kayak proyek negara—dibahas terus, jadinya kagak, monyet.",
-      "Hoki {n} tipis banget anjing, nemu casan yang kagak kendor aja udah kayak menang lotre.",
-      "Kalau {n} bilang 'otw', itu artinya baru nyari handuk belum mandi, nyet.",
-      "{n}, muka lu keliatan sibuk banget padahal dari tadi cuma scroll sambil ngeluh capek, goblog.",
-      "Batas sabar grup udah merah buat {n}, ditanya malah jawab 'terserah' mulu, anjir.",
-      "{n} itu rajin banget—rajin ngantuk pas jam penting, rajin melek jam 2 pagi, kocak.",
-      "Otak {n} kayak sinyal di kampung anjing, pas lagi dibutuhin malah ilang.",
-      "{n}, gaya lu udah kayak bos besar padahal saldo masih mikir dua kali buat beli es teh, nyet.",
-      "Kalau nyari yang paling jago bikin alasan, {n} juara bertahan tanpa perlu tanding, monyet.",
-      "Masa depan {n} sebenernya cerah, cuma ketutupan hobi nunda sama tidur siang kelewatan, goblog.",
-      "{n} itu tipe orang yang ngomong 'hemat' tapi tiap malam pesen makan online, anjing.",
-      "Chat penting kagak dibales, giliran ada gosip {n} paling depan, dasar monyet.",
-      "Hati-hati kalau {n} udah bilang 'tenang aja', biasanya malah makin ribet, nyet.",
-      "{n}, badan lu udah kayak batu di kasur—susah gerak kecuali pas diajak makan gratis.",
-      "Dompet {n} sama kesabaran orang sekitar punya kesamaan: sama-sama udah kritis, anjir.",
-      "Kalau {n} jadi alarm, dunia pasti udah telat semua gara-gara kebanyakan snooze, goblog.",
-      "{n} ngakunya gabut, padahal kerjaan numpuk udah kayak cucian seminggu kagak disentuh.",
-      "Niat {n} buat berubah cuma bertahan 15 menit, abis itu balik rebahan lagi, monyet.",
-      "{n}, lu itu bukti nyata kalau kebanyakan wacana bisa bikin umur nambah tanpa hasil, nyet.",
-      "Aura {n} hari ini suram banget anjing, mending tidur lagi daripada bikin masalah baru."
-    ];
+    const LINES = {
+      indo: [
+        "{n}, wacana lu udah kayak proyek negara—dibahas terus, jadinya kagak, monyet.",
+        "Hoki {n} tipis banget anjing, nemu casan yang kagak kendor aja udah kayak menang lotre.",
+        "Kalau {n} bilang 'otw', itu artinya baru nyari handuk belum mandi, nyet.",
+        "{n}, muka lu keliatan sibuk banget padahal dari tadi cuma scroll sambil ngeluh capek, goblog.",
+        "Batas sabar grup udah merah buat {n}, ditanya malah jawab 'terserah' mulu, anjir.",
+        "{n} itu rajin banget—rajin ngantuk pas jam penting, rajin melek jam 2 pagi, kocak.",
+        "Otak {n} kayak sinyal di kampung anjing, pas lagi dibutuhin malah ilang.",
+        "{n}, gaya lu udah kayak bos besar padahal saldo masih mikir dua kali buat beli es teh, nyet.",
+        "Kalau nyari yang paling jago bikin alasan, {n} juara bertahan tanpa perlu tanding, monyet.",
+        "Masa depan {n} sebenernya cerah, cuma ketutupan hobi nunda sama tidur siang kelewatan, goblog.",
+        "{n} itu tipe orang yang ngomong 'hemat' tapi tiap malam pesen makan online, anjing.",
+        "Chat penting kagak dibales, giliran ada gosip {n} paling depan, dasar monyet.",
+        "Hati-hati kalau {n} udah bilang 'tenang aja', biasanya malah makin ribet, nyet.",
+        "{n}, badan lu udah kayak batu di kasur—susah gerak kecuali pas diajak makan gratis.",
+        "Dompet {n} sama kesabaran orang sekitar punya kesamaan: sama-sama udah kritis, anjir.",
+        "Kalau {n} jadi alarm, dunia pasti udah telat semua gara-gara kebanyakan snooze, goblog.",
+        "{n} ngakunya gabut, padahal kerjaan numpuk udah kayak cucian seminggu kagak disentuh.",
+        "Niat {n} buat berubah cuma bertahan 15 menit, abis itu balik rebahan lagi, monyet.",
+        "{n}, lu itu bukti nyata kalau kebanyakan wacana bisa bikin umur nambah tanpa hasil, nyet.",
+        "Aura {n} hari ini suram banget anjing, mending tidur lagi daripada bikin masalah baru."
+      ],
+      bodor: [
+        "{n}, wacana sia geus siga proyek nagara—diomongkeun wae, jadina euweuh, monyet.",
+        "Hoki {n} ipis pisan anjing, manggih casan teu logor ge geus siga meunang undian.",
+        "Lamun {n} ngomong 'otw', eta mah kakara neangan anduk can mandi, nyet.",
+        "{n}, beungeut sia siga sibuk pisan padahal ti tadi ukur scroll bari ngeluh, goblog.",
+        "Sabar grup geus beureum keur {n}, ditanya kalah 'kumaha sia' wae, anjir.",
+        "Otak {n} siga sinyal di lembur anjing, pas dibutuhkeun kalah leungit."
+      ]
+    };
     const TAGS = ["RAW MODE", "NO FILTER", "AKRAB PARAH", "KELEWAT JELAS"];
 
     let mode = "daftar";
     let user = null;
+    let sfxOn = false;
 
     function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch { return {}; } }
     function setUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+    function getHist() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch { return []; } }
+    function setHist(h) { localStorage.setItem(HIST_KEY, JSON.stringify(h)); }
+    function getReqs() { try { return JSON.parse(localStorage.getItem(REQ_KEY) || "[]"); } catch { return []; } }
+
+    function playBeep() {
+      if (!sfxOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctxA = new AC();
+        const o = ctxA.createOscillator();
+        const g = ctxA.createGain();
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(190, ctxA.currentTime);
+        o.frequency.exponentialRampToValueAtTime(75, ctxA.currentTime + 0.14);
+        g.gain.setValueAtTime(0.08, ctxA.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctxA.currentTime + 0.15);
+        o.connect(g); g.connect(ctxA.destination);
+        o.start(); o.stop(ctxA.currentTime + 0.16);
+      } catch {}
+    }
 
     function applyTierUI() {
       const role = user?.role || "free";
@@ -336,8 +403,8 @@
 
       if (isDev) {
         const users = getUsers();
-        const sel = document.getElementById("devTargetEmail");
-        sel.innerHTML = Object.values(users).map(u => `<option value="${u.email}">${u.name} (${u.role})</option>`).join("");
+        document.getElementById("devTargetEmail").innerHTML = Object.values(users)
+          .map(u => `<option value="${u.email}">${u.name} (${u.role})</option>`).join("");
         document.getElementById("devInfo").textContent = `Total akun tersimpan: ${Object.keys(users).length}`;
       }
     }
@@ -361,7 +428,7 @@
       document.getElementById("appBox").style.display = "block";
       document.getElementById("bottomNav").style.display = "block";
       applyTierUI();
-      renderExplore();
+      renderHistory();
       renderRequests();
     }
 
@@ -430,7 +497,7 @@
       location.reload();
     });
 
-    // Nav
+    // Bottom nav (2 menu)
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -440,10 +507,22 @@
       });
     });
 
+    // Mode VS toggle
+    document.getElementById("playMode").addEventListener("change", e => {
+      document.getElementById("enemyName").style.display = e.target.value === "vs" ? "block" : "none";
+    });
+
+    // SFX toggle
+    document.getElementById("sfxBtn").addEventListener("click", () => {
+      sfxOn = !sfxOn;
+      document.getElementById("sfxStatus").textContent = `SFX: ${sfxOn ? "ON" : "OFF"}`;
+      if (sfxOn) playBeep();
+    });
+
     // Canvas
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
-    let curName = "RTGY", curTag = TAGS[0], curLine = "Ketik nama lalu tekan Mainkan Animasi.", curScore = 19;
+    let curHeader = "RTGY", curTag = TAGS[0], curLine = "Ketik nama lalu tekan Mainkan Animasi.", curScore = 19;
     let startT = performance.now(), shake = 0;
 
     const particles = Array.from({ length: 44 }, () => ({
@@ -451,13 +530,35 @@
       r: Math.random() * 3.5 + 1, vy: -(Math.random() * 2.4 + 0.7), a: Math.random() * 0.7 + 0.2
     }));
 
-    function playLine(rawText = null, newPick = true) {
-      curName = (document.getElementById("targetName").value.trim() || "Kamu").toUpperCase();
-      if (newPick) {
-        const tpl = rawText || LINES[Math.floor(Math.random() * LINES.length)];
-        curLine = tpl.replace(/\{n\}/g, curName);
-        curTag = TAGS[Math.floor(Math.random() * TAGS.length)];
+    function updateWaShare() {
+      const text = encodeURIComponent(`${curHeader} [Hoki ${curScore}%]: "${curLine}"`);
+      document.getElementById("waShareLink").href = `https://api.whatsapp.com/send?text=${text}`;
+    }
+
+    function playAnim(newPick = true, preset = null) {
+      const m = document.getElementById("playMode").value;
+      const d = document.getElementById("dialect").value;
+      const n1 = (document.getElementById("targetName").value.trim() || "Kamu").toUpperCase();
+      const n2 = (document.getElementById("enemyName").value.trim() || "Lawan").toUpperCase();
+
+      if (preset) {
+        curHeader = preset.header;
+        curLine = preset.line;
+        curScore = preset.score;
+        curTag = preset.tag;
+      } else if (newPick) {
+        const pool = LINES[d] || LINES.indo;
+        const tpl = pool[Math.floor(Math.random() * pool.length)];
+        curHeader = m === "vs" ? `${n1} VS ${n2}` : n1;
+        curLine = tpl.replace(/\{n\}/g, n1);
+        curTag = m === "vs" ? "VS ARENA" : TAGS[Math.floor(Math.random() * TAGS.length)];
         curScore = Math.floor(Math.random() * 42) + 6;
+
+        const hist = getHist();
+        hist.unshift({ header: curHeader, line: curLine, score: curScore, tag: curTag });
+        setHist(hist.slice(0, 12));
+        renderHistory();
+
         if (user && user.role === "free") {
           const users = getUsers();
           user.xp = (user.xp || 0) + 10;
@@ -466,8 +567,10 @@
           applyTierUI();
         }
       }
+      updateWaShare();
       startT = performance.now();
       shake = user?.role === "developer" ? 18 : user?.role === "premium" ? 12 : 8;
+      playBeep();
     }
 
     function wrapLines(text, maxW) {
@@ -521,13 +624,13 @@
       ctx.save();
       ctx.translate(w / 2, h * 0.34);
       ctx.scale(scale, scale);
-      ctx.font = "900 76px system-ui, sans-serif";
+      ctx.font = `900 ${curHeader.length > 10 ? 52 : 74}px system-ui, sans-serif`;
       if ((style === "glitch" || role === "developer") && Math.random() < 0.14) {
-        ctx.fillStyle = "#22c55e"; ctx.fillText(curName, -7, 0);
-        ctx.fillStyle = "#f59e0b"; ctx.fillText(curName, 7, 0);
+        ctx.fillStyle = "#22c55e"; ctx.fillText(curHeader, -7, 0);
+        ctx.fillStyle = "#f59e0b"; ctx.fillText(curHeader, 7, 0);
       }
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(curName, 0, 0);
+      ctx.fillText(curHeader, 0, 0);
       ctx.font = "700 30px system-ui, sans-serif";
       ctx.fillStyle = accent;
       ctx.fillText(`HOKI ${Math.round(curScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
@@ -546,39 +649,40 @@
       requestAnimationFrame(render);
     }
 
-    document.getElementById("playBtn").addEventListener("click", () => playLine(null, true));
-    document.getElementById("replayBtn").addEventListener("click", () => playLine(null, false));
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(`${curName} [Hoki ${curScore}%]: "${curLine}"`);
-      const b = document.getElementById("copyBtn"); b.textContent = "Tersalin!";
-      setTimeout(() => b.textContent = "Copy Teks", 1200);
-    });
-    document.getElementById("snapBtn").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.download = `rtgy-${curName.toLowerCase().replace(/\s+/g, "-")}.png`;
-      a.href = canvas.toDataURL("image/png"); a.click();
-    });
-
-    // Jelajah
-    function renderExplore() {
-      const q = (document.getElementById("searchLine").value || "").toLowerCase();
-      const el = document.getElementById("lineList");
-      const filtered = LINES.filter(l => l.toLowerCase().includes(q));
-      el.innerHTML = filtered.map((l, i) => `
-        <div class="card-item" onclick="useExploreLine(${i})">
-          <p>${l.replace(/\{n\}/g, "NAMA")}</p>
-          <span>PAKAI</span>
+    function renderHistory() {
+      const items = getHist();
+      const el = document.getElementById("histList");
+      if (!items.length) { el.innerHTML = '<small style="color:var(--muted);">Belum ada riwayat.</small>'; return; }
+      el.innerHTML = items.map((it, idx) => `
+        <div class="card-item" onclick="replayHist(${idx})">
+          <p><strong>${it.header}</strong> · ${it.line}</p>
+          <span>REPLAY</span>
         </div>
       `).join("");
     }
-    window.useExploreLine = function(i) {
-      document.querySelector('[data-v="view-home"]').click();
-      playLine(LINES[i], true);
+    window.replayHist = function(idx) {
+      const it = getHist()[idx];
+      if (it) playAnim(false, it);
     };
-    document.getElementById("searchLine").addEventListener("input", renderExplore);
+    document.getElementById("clearHistBtn").addEventListener("click", () => {
+      localStorage.removeItem(HIST_KEY);
+      renderHistory();
+    });
 
-    // Request
-    function getReqs() { try { return JSON.parse(localStorage.getItem(REQ_KEY) || "[]"); } catch { return []; } }
+    document.getElementById("playBtn").addEventListener("click", () => playAnim(true));
+    document.getElementById("quickAgain").addEventListener("click", () => playAnim(true));
+    document.getElementById("replayBtn").addEventListener("click", () => playAnim(false));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(`${curHeader} [Hoki ${curScore}%]: "${curLine}"`);
+      const b = document.getElementById("copyBtn"); b.textContent = "Tersalin!";
+      setTimeout(() => b.textContent = "Copy", 1200);
+    });
+    document.getElementById("snapBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `rtgy-${curHeader.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.href = canvas.toDataURL("image/png"); a.click();
+    });
+
     function renderRequests() {
       const items = getReqs();
       document.getElementById("reqList").innerHTML = items.map(r => `
@@ -595,8 +699,8 @@
       renderRequests();
     });
 
-    // Auto-login
     (function init() {
+      updateWaShare();
       const saved = localStorage.getItem(SESSION_KEY);
       const users = getUsers();
       if (saved && users[saved]) enterApp(users[saved], true);
