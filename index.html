@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RTGY Aura Motion</title>
+  <title>RIKTECNOLOGY · Aura Motion</title>
   <style>
     :root {
       --bg: #080a09;
@@ -15,87 +15,106 @@
       --accent: #ef4444;
       --accent-ink: #fff5f5;
       --wa: #22c55e;
-      --gold: #f59e0b;
-      --dev: #38bdf8;
+      --glow: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Tema per level akun */
+    body[data-tier="premium"] {
+      --accent: #f59e0b;
+      --accent-ink: #140d02;
+      --border: #3a2e16;
+      --glow: rgba(245, 158, 11, 0.38);
+    }
+    body[data-tier="developer"] {
+      --accent: #38bdf8;
+      --accent-ink: #04131c;
+      --border: #17384a;
+      --glow: rgba(56, 189, 248, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px 14px 48px; }
-    .wrap { max-width: 500px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 82px; }
+    .wrap { max-width: 520px; margin: 0 auto; }
 
-    header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      background: var(--accent); color: var(--accent-ink); font-weight: 900;
-      padding: 7px 10px; border-radius: 10px; font-size: 12px; letter-spacing: 0.5px;
+    /* Header ala RIKTECNOLOGY */
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
     }
-    h1 { font-size: 18px; }
-    .sub { font-size: 11px; color: var(--muted); }
-    .wa-pill {
-      background: rgba(34,197,94,0.14); color: var(--wa); border: 1px solid rgba(34,197,94,0.4);
-      text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px;
-      white-space: nowrap;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      background: var(--wa); color: #051309; font-weight: 900; font-size: 12px;
+      padding: 7px 10px; border-radius: 10px; letter-spacing: 0.6px; flex-shrink: 0;
+    }
+    body[data-tier="premium"] .logo { background: var(--accent); color: var(--accent-ink); }
+    body[data-tier="developer"] .logo { background: var(--accent); color: var(--accent-ink); }
+    .brand-title { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .tier-chip {
+      font-size: 10px; font-weight: 900; padding: 4px 8px; border-radius: 999px;
+      border: 1px solid var(--accent); color: var(--accent); background: rgba(255,255,255,0.04);
+    }
+    .wa-btn {
+      text-decoration: none; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      background: rgba(34,197,94,0.16); color: var(--wa); border: 1px solid rgba(34,197,94,0.45);
     }
 
     .box {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px; margin-bottom: 12px;
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
+    body[data-tier="premium"] .box { box-shadow: 0 0 0 1px rgba(245,158,11,0.12); }
+    body[data-tier="developer"] .box { box-shadow: 0 0 24px rgba(56,189,248,0.08); }
 
-    /* Auth Tabs */
+    /* Auth */
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .tab-btn {
       background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+      border-radius: 11px; padding: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input {
+    input, textarea, select {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none;
+      color: var(--text); padding: 11px 13px; border-radius: 12px; font-size: 13px; outline: none;
       margin-bottom: 10px;
     }
-    input:focus { border-color: var(--accent); }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 82px; resize: vertical; }
 
-    .check-row {
-      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-      font-size: 12px; color: var(--muted); cursor: pointer;
-    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; cursor: pointer; }
     .check-row input { width: auto; margin: 0; accent-color: var(--accent); }
 
-    button.main {
+    button.main, a.main-link {
       width: 100%; background: var(--accent); color: var(--accent-ink); border: 0;
-      border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 900; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
-    .err { color: #fca5a5; font-size: 12px; margin-top: 8px; min-height: 16px; }
+    .err { color: #fca5a5; font-size: 12px; min-height: 16px; margin-top: 6px; }
 
-    /* Profile Bar */
-    .profile-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+    /* Profile bar */
+    .prof {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 12px;
     }
-    .p-info strong { font-size: 14px; display: block; }
-    .p-info small { font-size: 11px; color: var(--muted); }
-    .role-badge {
-      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-      letter-spacing: 0.4px; margin-left: 6px; vertical-align: middle;
-    }
-    .role-member { background: rgba(148,160,154,0.18); color: #cbd5e1; border: 1px solid rgba(148,160,154,0.35); }
-    .role-premium { background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.45); }
-    .role-dev { background: rgba(56,189,248,0.16); color: var(--dev); border: 1px solid rgba(56,189,248,0.5); }
-
-    .p-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .prof strong { font-size: 13px; display: block; }
+    .prof small { font-size: 11px; color: var(--muted); }
     .btn-xs {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 9px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .btn-xs.dev { color: var(--dev); border-color: rgba(56,189,248,0.4); }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
 
     .stage-wrap {
-      position: relative; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--border); background: #060807;
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: #060807; box-shadow: 0 0 28px var(--glow);
     }
     canvas { width: 100%; aspect-ratio: 9 / 13; display: block; }
 
@@ -105,98 +124,168 @@
       border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .dev-panel {
-      display: none; margin-top: 10px; padding: 12px; border-radius: 12px;
-      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3);
-      font-size: 12px; line-height: 1.5;
+    /* Jelajah list */
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .card-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      cursor: pointer;
     }
-    .dev-panel strong { color: var(--dev); }
+    .card-item p { font-size: 12px; line-height: 1.4; }
+    .card-item span { font-size: 10px; color: var(--accent); font-weight: 800; flex-shrink: 0; }
+
+    /* Dev panel */
+    .dev-box { display: none; border-color: var(--accent); }
+    .dev-box h3 { font-size: 14px; color: var(--accent); margin-bottom: 8px; }
+
+    /* Bottom Nav */
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(8, 10, 9, 0.96); border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px 10px; gap: 6px;
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: 0; border-radius: 10px;
+      padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active { color: var(--accent); background: rgba(255,255,255,0.05); }
   </style>
 </head>
-<body>
+<body data-tier="free">
   <div class="wrap">
     <header>
       <div class="brand">
         <div class="logo">RTGY</div>
-        <div>
-          <h1>Aura Motion</h1>
-          <div class="sub">Ketik nama · Animasi keluar otomatis</div>
+        <div style="min-width:0;">
+          <div class="brand-title">RIKTECNOLOGY</div>
+          <div class="brand-sub">Aura Motion · Mode Tongkrongan</div>
         </div>
       </div>
-      <a class="wa-pill" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA Channel</a>
+      <div class="hdr-right">
+        <span id="tierChip" class="tier-chip">FREE</span>
+        <a class="wa-btn" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA</a>
+      </div>
     </header>
 
-    <!-- AUTH SCREEN (DAFTAR / LOGIN) -->
-    <div id="authScreen" class="box">
+    <!-- AUTH -->
+    <div id="authBox" class="box">
       <div class="tabs">
         <button id="tabDaftar" class="tab-btn active" type="button">DAFTAR DULU</button>
         <button id="tabLogin" class="tab-btn" type="button">LOGIN</button>
       </div>
-
-      <div id="nameWrap">
-        <label for="authName">Nama Panggilan</label>
-        <input id="authName" type="text" placeholder="Contoh: Budi, Ujang..." />
+      <div id="nameField">
+        <label for="inName">Nama Panggilan</label>
+        <input id="inName" type="text" placeholder="Contoh: Budi, Ujang..." />
       </div>
-
-      <label for="authEmail">Email</label>
-      <input id="authEmail" type="email" placeholder="nama@email.com" />
-
-      <label for="authPass">Password</label>
-      <input id="authPass" type="password" placeholder="Minimal 4 karakter" />
-
+      <label for="inEmail">Email</label>
+      <input id="inEmail" type="email" placeholder="nama@email.com" />
+      <label for="inPass">Password</label>
+      <input id="inPass" type="password" placeholder="Minimal 4 karakter" />
       <label class="check-row">
-        <input id="rememberMe" type="checkbox" checked />
+        <input id="saveLogin" type="checkbox" checked />
         Save login (otomatis masuk lain kali)
       </label>
-
-      <button id="authSubmit" class="main" type="button">Daftar &amp; Masuk</button>
+      <button id="authBtn" class="main" type="button">Daftar &amp; Masuk</button>
       <div id="authErr" class="err"></div>
     </div>
 
-    <!-- MAIN APP -->
-    <div id="appScreen" style="display:none;">
-      <div class="profile-bar">
-        <div class="p-info">
-          <strong id="pName">- <span id="pBadge" class="role-badge role-member">MEMBER</span></strong>
-          <small id="pMeta">Level 1 · 0 XP</small>
+    <!-- APP -->
+    <div id="appBox" style="display:none;">
+      <div class="prof">
+        <div>
+          <strong id="profName">-</strong>
+          <small id="profMeta">Level 1 · 0 XP</small>
         </div>
-        <div class="p-actions">
-          <button id="devBtn" class="btn-xs dev" type="button" style="display:none;">Dev</button>
+        <div style="display:flex;gap:6px;">
+          <button id="devToggle" class="btn-xs" type="button" style="display:none;">Host</button>
           <button id="logoutBtn" class="btn-xs" type="button">Logout</button>
         </div>
       </div>
 
-      <div id="devPanel" class="box dev-panel">
-        <strong>Panel Developer (Tuan Rumah Web)</strong>
-        <div id="devStats" style="margin-top:4px;color:var(--muted);"></div>
-        <div class="actions" style="margin-top:8px;">
-          <button id="devUpgradeBtn" class="sec" type="button">Simulasi Premium</button>
-          <button id="devResetBtn" class="sec" type="button">Reset Semua Akun</button>
+      <!-- Panel Developer (ARIK[TGY]) -->
+      <div id="devPanel" class="box dev-box">
+        <h3>Panel Developer · ARIK[TGY]</h3>
+        <div id="devInfo" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+        <label for="devTargetEmail">Ubah Tier Akun di Perangkat Ini</label>
+        <select id="devTargetEmail"></select>
+        <select id="devTargetRole">
+          <option value="free">FREE (Member)</option>
+          <option value="premium">PREMIUM (Gold)</option>
+          <option value="developer">DEVELOPER</option>
+        </select>
+        <div class="actions">
+          <button id="devApplyRole" class="sec" type="button">Simpan Tier</button>
+          <button id="devResetAll" class="sec" type="button">Reset Akun</button>
         </div>
       </div>
 
-      <div class="box">
-        <input id="nameInput" type="text" placeholder="Ketik nama kamu atau teman grup..." />
-        <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
-      </div>
+      <!-- MENU 1: BERANDA -->
+      <section id="view-home" class="view active">
+        <div class="box">
+          <input id="targetName" type="text" placeholder="Ketik nama yang mau di-animasi..." />
+          <div id="motionRow" style="display:none;">
+            <label for="motionStyle">Gaya Animasi</label>
+            <select id="motionStyle">
+              <option value="shake">Shake Slam</option>
+              <option value="glitch">Glitch RGB</option>
+              <option value="pulse">Host Pulse</option>
+            </select>
+          </div>
+          <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
+        </div>
 
-      <div class="stage-wrap">
-        <canvas id="stage" width="900" height="1300"></canvas>
-      </div>
+        <div class="stage-wrap">
+          <canvas id="stage" width="900" height="1300"></canvas>
+        </div>
 
-      <div class="actions">
-        <button id="replayBtn" class="sec" type="button">Ulangi</button>
-        <button id="copyBtn" class="sec" type="button">Copy Teks</button>
-        <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
-      </div>
+        <div class="actions">
+          <button id="replayBtn" class="sec" type="button">Ulangi</button>
+          <button id="copyBtn" class="sec" type="button">Copy Teks</button>
+          <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
+        </div>
+      </section>
+
+      <!-- MENU 2: JELAJAH -->
+      <section id="view-explore" class="view">
+        <div class="box">
+          <input id="searchLine" type="text" placeholder="Cari kalimat atau kata kunci..." />
+          <div id="lineList" class="list"></div>
+        </div>
+      </section>
+
+      <!-- MENU 3: REQUEST -->
+      <section id="view-request" class="view">
+        <div class="box">
+          <label for="reqText">Request Nama / Ide Kalimat</label>
+          <textarea id="reqText" placeholder="Tulis nama teman atau ide kalimat baru..."></textarea>
+          <button id="reqSave" class="main" type="button">Simpan Request</button>
+          <a class="main-link" style="margin-top:8px;background:var(--wa);color:#051309;" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Buka Saluran WhatsApp RTGY</a>
+          <div id="reqList" class="list" style="margin-top:12px;"></div>
+        </div>
+      </section>
     </div>
   </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottomNav" class="bottom" style="display:none;">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-v="view-home"><span>🏠</span>Beranda</button>
+      <button class="nav-btn" data-v="view-explore"><span>🔍</span>Jelajah</button>
+      <button class="nav-btn" data-v="view-request"><span>➕</span>Request</button>
+    </div>
+  </nav>
 
   <script>
     const DEV_EMAIL = "arikstor999@gmail.com";
     const DEV_NAME = "ARIK[TGY]";
-    const USERS_KEY = "rtgy_users_v1";
-    const SESSION_KEY = "rtgy_session_v1";
+    const USERS_KEY = "rtgy_users_v2";
+    const SESSION_KEY = "rtgy_session_v2";
+    const REQ_KEY = "rtgy_requests_v2";
 
     const LINES = [
       "{n}, wacana lu udah kayak proyek negara—dibahas terus, jadinya kagak, monyet.",
@@ -220,204 +309,197 @@
       "{n}, lu itu bukti nyata kalau kebanyakan wacana bisa bikin umur nambah tanpa hasil, nyet.",
       "Aura {n} hari ini suram banget anjing, mending tidur lagi daripada bikin masalah baru."
     ];
-
     const TAGS = ["RAW MODE", "NO FILTER", "AKRAB PARAH", "KELEWAT JELAS"];
 
-    let authMode = "daftar";
-    let currentUser = null;
+    let mode = "daftar";
+    let user = null;
 
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
-      catch { return {}; }
+    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch { return {}; } }
+    function setUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    function applyTierUI() {
+      const role = user?.role || "free";
+      document.body.dataset.tier = role;
+      document.getElementById("tierChip").textContent = role.toUpperCase();
+
+      const isDev = role === "developer";
+      const isPrem = role === "premium" || isDev;
+      document.getElementById("motionRow").style.display = isPrem ? "block" : "none";
+      document.getElementById("devToggle").style.display = isDev ? "inline-flex" : "none";
+      if (!isDev) document.getElementById("devPanel").style.display = "none";
+
+      const lvl = isDev ? 99 : Math.floor((user?.xp || 0) / 30) + 1;
+      document.getElementById("profName").textContent = `${user?.name || "-"} · ${role.toUpperCase()}`;
+      document.getElementById("profMeta").textContent = isDev
+        ? `Level 99 · Tuan Rumah Web · ${user.email}`
+        : `Level ${lvl} · ${user?.xp || 0} XP · ${user?.email || ""}`;
+
+      if (isDev) {
+        const users = getUsers();
+        const sel = document.getElementById("devTargetEmail");
+        sel.innerHTML = Object.values(users).map(u => `<option value="${u.email}">${u.name} (${u.role})</option>`).join("");
+        document.getElementById("devInfo").textContent = `Total akun tersimpan: ${Object.keys(users).length}`;
+      }
     }
-    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      document.getElementById("tabDaftar").classList.toggle("active", mode === "daftar");
-      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
-      document.getElementById("nameWrap").style.display = mode === "daftar" ? "block" : "none";
-      document.getElementById("authSubmit").textContent = mode === "daftar" ? "Daftar & Masuk" : "Masuk";
+    function setAuthTab(m) {
+      mode = m;
+      document.getElementById("tabDaftar").classList.toggle("active", m === "daftar");
+      document.getElementById("tabLogin").classList.toggle("active", m === "login");
+      document.getElementById("nameField").style.display = m === "daftar" ? "block" : "none";
+      document.getElementById("authBtn").textContent = m === "daftar" ? "Daftar & Masuk" : "Masuk";
       document.getElementById("authErr").textContent = "";
     }
+    document.getElementById("tabDaftar").addEventListener("click", () => setAuthTab("daftar"));
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthTab("login"));
 
-    document.getElementById("tabDaftar").addEventListener("click", () => setAuthMode("daftar"));
-    document.getElementById("tabLogin").addEventListener("click", () => setAuthMode("login"));
-
-    function updateProfileUI() {
-      if (!currentUser) return;
-      const isDev = currentUser.role === "developer";
-      const isPrem = currentUser.role === "premium";
-      const badgeClass = isDev ? "role-dev" : isPrem ? "role-premium" : "role-member";
-      const badgeText = isDev ? "DEVELOPER" : isPrem ? "PREMIUM" : "MEMBER";
-      const level = isDev ? 99 : Math.floor((currentUser.xp || 0) / 30) + 1;
-
-      document.getElementById("pName").innerHTML =
-        `${currentUser.name} <span class="role-badge ${badgeClass}">${badgeText}</span>`;
-      document.getElementById("pMeta").textContent =
-        isDev
-          ? `Level 99 · Tuan Rumah Web · ${currentUser.email}`
-          : `Level ${level} · ${currentUser.xp || 0} XP · ${currentUser.email}`;
-
-      document.getElementById("devBtn").style.display = isDev ? "inline-flex" : "none";
-      document.getElementById("devStats").textContent =
-        `Total akun terdaftar di perangkat ini: ${Object.keys(getUsers()).length}`;
-    }
-
-    function enterApp(user, remember) {
-      currentUser = user;
-      if (remember) localStorage.setItem(SESSION_KEY, user.email);
+    function enterApp(u, remember) {
+      user = u;
+      if (remember) localStorage.setItem(SESSION_KEY, u.email);
       else localStorage.removeItem(SESSION_KEY);
-      document.getElementById("authScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "block";
-      updateProfileUI();
+      document.getElementById("authBox").style.display = "none";
+      document.getElementById("appBox").style.display = "block";
+      document.getElementById("bottomNav").style.display = "block";
+      applyTierUI();
+      renderExplore();
+      renderRequests();
     }
 
-    document.getElementById("authSubmit").addEventListener("click", () => {
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPass").value.trim();
-      const nameInput = document.getElementById("authName").value.trim();
-      const remember = document.getElementById("rememberMe").checked;
+    document.getElementById("authBtn").addEventListener("click", () => {
+      const email = document.getElementById("inEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("inPass").value.trim();
+      const name = document.getElementById("inName").value.trim();
+      const remember = document.getElementById("saveLogin").checked;
       const err = document.getElementById("authErr");
 
-      if (!email || !email.includes("@")) { err.textContent = "Masukkan email yang valid."; return; }
+      if (!email.includes("@")) { err.textContent = "Email tidak valid."; return; }
       if (pass.length < 4) { err.textContent = "Password minimal 4 karakter."; return; }
 
       const users = getUsers();
-      const isDevEmail = email === DEV_EMAIL;
+      const isHost = email === DEV_EMAIL;
 
-      if (authMode === "daftar") {
-        if (users[email]) { err.textContent = "Email sudah terdaftar. Silakan pindah ke tab LOGIN."; return; }
+      if (mode === "daftar") {
+        if (users[email]) { err.textContent = "Email sudah terdaftar, pakai LOGIN."; return; }
         users[email] = {
-          email,
-          pass,
-          name: isDevEmail ? DEV_NAME : (nameInput || email.split("@")[0]),
-          role: isDevEmail ? "developer" : "member",
-          xp: isDevEmail ? 9999 : 0
+          email, pass,
+          name: isHost ? DEV_NAME : (name || email.split("@")[0]),
+          role: isHost ? "developer" : "free",
+          xp: isHost ? 9999 : 0
         };
-        saveUsers(users);
+        setUsers(users);
         enterApp(users[email], remember);
       } else {
         const found = users[email];
-        if (!found) { err.textContent = "Akun belum terdaftar. Silakan DAFTAR DULU."; return; }
+        if (!found) { err.textContent = "Akun belum ada, DAFTAR DULU."; return; }
         if (found.pass !== pass) { err.textContent = "Password salah."; return; }
-        if (isDevEmail) {
-          found.name = DEV_NAME;
-          found.role = "developer";
-          saveUsers(users);
-        }
+        if (isHost) { found.name = DEV_NAME; found.role = "developer"; setUsers(users); }
         enterApp(found, remember);
       }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentUser = null;
+      user = null;
       localStorage.removeItem(SESSION_KEY);
-      document.getElementById("devPanel").style.display = "none";
-      document.getElementById("appScreen").style.display = "none";
-      document.getElementById("authScreen").style.display = "block";
+      document.body.dataset.tier = "free";
+      document.getElementById("appBox").style.display = "none";
+      document.getElementById("bottomNav").style.display = "none";
+      document.getElementById("authBox").style.display = "block";
     });
 
-    document.getElementById("devBtn").addEventListener("click", () => {
+    document.getElementById("devToggle").addEventListener("click", () => {
       const p = document.getElementById("devPanel");
       p.style.display = p.style.display === "block" ? "none" : "block";
-      updateProfileUI();
+      applyTierUI();
     });
 
-    document.getElementById("devUpgradeBtn").addEventListener("click", () => {
-      if (!currentUser) return;
+    document.getElementById("devApplyRole").addEventListener("click", () => {
       const users = getUsers();
-      Object.values(users).forEach(u => {
-        if (u.email !== DEV_EMAIL) u.role = u.role === "premium" ? "member" : "premium";
-      });
-      saveUsers(users);
-      updateProfileUI();
+      const target = document.getElementById("devTargetEmail").value;
+      const role = document.getElementById("devTargetRole").value;
+      if (users[target]) {
+        users[target].role = target === DEV_EMAIL ? "developer" : role;
+        setUsers(users);
+        if (user?.email === target) user = users[target];
+        applyTierUI();
+      }
     });
 
-    document.getElementById("devResetBtn").addEventListener("click", () => {
+    document.getElementById("devResetAll").addEventListener("click", () => {
       localStorage.removeItem(USERS_KEY);
       localStorage.removeItem(SESSION_KEY);
       location.reload();
     });
 
-    // Auto-login jika Save Login aktif sebelumnya
-    (function autoLogin() {
-      const savedEmail = localStorage.getItem(SESSION_KEY);
-      if (!savedEmail) return;
-      const users = getUsers();
-      if (users[savedEmail]) enterApp(users[savedEmail], true);
-    })();
+    // Nav
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.v).classList.add("active");
+      });
+    });
 
-    // --- CANVAS ANIMATION ---
+    // Canvas
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
-
-    let currentName = "RTGY";
-    let currentTag = TAGS[0];
-    let currentLine = "Ketik nama lalu tekan Mainkan Animasi.";
-    let currentScore = 19;
-    let startTime = performance.now();
-    let shakePower = 0;
+    let curName = "RTGY", curTag = TAGS[0], curLine = "Ketik nama lalu tekan Mainkan Animasi.", curScore = 19;
+    let startT = performance.now(), shake = 0;
 
     const particles = Array.from({ length: 44 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 3.5 + 1,
-      vy: -(Math.random() * 2.4 + 0.7),
-      a: Math.random() * 0.7 + 0.2
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      r: Math.random() * 3.5 + 1, vy: -(Math.random() * 2.4 + 0.7), a: Math.random() * 0.7 + 0.2
     }));
 
-    function triggerAnim(pickNew = true) {
-      currentName = (document.getElementById("nameInput").value.trim() || "Kamu").toUpperCase();
-      if (pickNew) {
-        const raw = LINES[Math.floor(Math.random() * LINES.length)];
-        currentLine = raw.replace(/\{n\}/g, currentName);
-        currentTag = TAGS[Math.floor(Math.random() * TAGS.length)];
-        currentScore = Math.floor(Math.random() * 42) + 6;
-
-        // Tambah XP user saat main
-        if (currentUser && currentUser.role !== "developer") {
+    function playLine(rawText = null, newPick = true) {
+      curName = (document.getElementById("targetName").value.trim() || "Kamu").toUpperCase();
+      if (newPick) {
+        const tpl = rawText || LINES[Math.floor(Math.random() * LINES.length)];
+        curLine = tpl.replace(/\{n\}/g, curName);
+        curTag = TAGS[Math.floor(Math.random() * TAGS.length)];
+        curScore = Math.floor(Math.random() * 42) + 6;
+        if (user && user.role === "free") {
           const users = getUsers();
-          currentUser.xp = (currentUser.xp || 0) + 10;
-          users[currentUser.email] = currentUser;
-          saveUsers(users);
-          updateProfileUI();
+          user.xp = (user.xp || 0) + 10;
+          users[user.email] = user;
+          setUsers(users);
+          applyTierUI();
         }
       }
-      startTime = performance.now();
-      shakePower = 13;
+      startT = performance.now();
+      shake = user?.role === "developer" ? 18 : user?.role === "premium" ? 12 : 8;
     }
 
     function wrapLines(text, maxW) {
-      const words = text.split(/\s+/);
-      const lines = [];
+      const words = text.split(/\s+/), lines = [];
       let line = "";
       for (const w of words) {
-        const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-        else line = test;
+        const t = line ? `${line} ${w}` : w;
+        if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
       }
       if (line) lines.push(line);
       return lines;
     }
 
     function render(now) {
-      const elapsed = (now - startTime) / 1000;
+      const elapsed = (now - startT) / 1000;
       const w = canvas.width, h = canvas.height;
-      const accent = currentUser?.role === "developer" ? "#38bdf8" : currentUser?.role === "premium" ? "#f59e0b" : "#ef4444";
+      const role = user?.role || "free";
+      const accent = role === "developer" ? "#38bdf8" : role === "premium" ? "#f59e0b" : "#ef4444";
+      const style = document.getElementById("motionStyle")?.value || "shake";
 
       ctx.save();
-      if (shakePower > 0.2) {
-        ctx.translate((Math.random() - 0.5) * shakePower, (Math.random() - 0.5) * shakePower);
-        shakePower *= 0.88;
+      if (style === "shake" && shake > 0.2) {
+        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+        shake *= 0.88;
       }
 
       ctx.fillStyle = "#080a09";
       ctx.fillRect(0, 0, w, h);
 
-      const pulse = 220 + Math.sin(now * 0.004) * 45;
-      const grad = ctx.createRadialGradient(w / 2, h * 0.34, 20, w / 2, h * 0.34, pulse);
-      grad.addColorStop(0, currentUser?.role === "developer" ? "rgba(56,189,248,0.38)" : currentUser?.role === "premium" ? "rgba(245,158,11,0.38)" : "rgba(239,68,68,0.42)");
+      const rad = (style === "pulse" ? 260 : 210) + Math.sin(now * 0.005) * 45;
+      const grad = ctx.createRadialGradient(w / 2, h * 0.34, 20, w / 2, h * 0.34, rad);
+      grad.addColorStop(0, role === "developer" ? "rgba(56,189,248,0.42)" : role === "premium" ? "rgba(245,158,11,0.38)" : "rgba(239,68,68,0.36)");
       grad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
@@ -425,84 +507,101 @@
       particles.forEach(p => {
         p.y += p.vy;
         if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-        ctx.fillStyle = accent;
-        ctx.globalAlpha = p.a;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = accent; ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       });
       ctx.globalAlpha = 1;
-
-      const scanY = (now * 0.14) % h;
-      ctx.fillStyle = "rgba(255,255,255,0.03)";
-      ctx.fillRect(0, scanY, w, 4);
-
-      const ringProg = Math.min(1, elapsed / 0.7);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(w / 2, h * 0.34, 150 + Math.sin(now * 0.006) * 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringProg);
-      ctx.stroke();
 
       ctx.fillStyle = accent;
       ctx.font = "800 24px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(currentTag, w / 2, 130);
+      ctx.fillText(`${curTag} · ${role.toUpperCase()}`, w / 2, 130);
 
-      const nameScale = 0.8 + 0.2 * Math.min(1, elapsed / 0.35);
+      const scale = 0.82 + 0.18 * Math.min(1, elapsed / 0.35);
       ctx.save();
       ctx.translate(w / 2, h * 0.34);
-      ctx.scale(nameScale, nameScale);
+      ctx.scale(scale, scale);
       ctx.font = "900 76px system-ui, sans-serif";
-      if (Math.random() < 0.12) {
-        ctx.fillStyle = "#22c55e";
-        ctx.fillText(currentName, -7, 0);
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillText(currentName, 7, 0);
+      if ((style === "glitch" || role === "developer") && Math.random() < 0.14) {
+        ctx.fillStyle = "#22c55e"; ctx.fillText(curName, -7, 0);
+        ctx.fillStyle = "#f59e0b"; ctx.fillText(curName, 7, 0);
       }
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(currentName, 0, 0);
-
+      ctx.fillText(curName, 0, 0);
       ctx.font = "700 30px system-ui, sans-serif";
       ctx.fillStyle = accent;
-      ctx.fillText(`HOKI ${Math.round(currentScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
+      ctx.fillText(`HOKI ${Math.round(curScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
       ctx.restore();
 
-      const charsToShow = Math.floor(Math.min(currentLine.length, elapsed * 34));
-      const typed = currentLine.slice(0, charsToShow);
+      const typed = curLine.slice(0, Math.floor(Math.min(curLine.length, elapsed * 34)));
       ctx.font = "700 38px system-ui, sans-serif";
       const lines = wrapLines(typed, w - 120);
-      const baseY = h * 0.64;
       ctx.fillStyle = "#e8ecea";
-      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, baseY + i * 54));
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.64 + i * 54));
 
       ctx.font = "600 22px system-ui, sans-serif";
       ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.fillText("RTGY · WA Channel Update", w / 2, h - 65);
-
+      ctx.fillText(role === "developer" ? "HOST · ARIK[TGY]" : "RIKTECNOLOGY · RTGY", w / 2, h - 65);
       ctx.restore();
       requestAnimationFrame(render);
     }
 
-    document.getElementById("playBtn").addEventListener("click", () => triggerAnim(true));
-    document.getElementById("replayBtn").addEventListener("click", () => triggerAnim(false));
-    document.getElementById("nameInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") triggerAnim(true);
-    });
+    document.getElementById("playBtn").addEventListener("click", () => playLine(null, true));
+    document.getElementById("replayBtn").addEventListener("click", () => playLine(null, false));
     document.getElementById("copyBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(`${currentName} [Hoki ${currentScore}%]: "${currentLine}"`);
-      const b = document.getElementById("copyBtn");
-      b.textContent = "Tersalin!";
+      navigator.clipboard?.writeText(`${curName} [Hoki ${curScore}%]: "${curLine}"`);
+      const b = document.getElementById("copyBtn"); b.textContent = "Tersalin!";
       setTimeout(() => b.textContent = "Copy Teks", 1200);
     });
     document.getElementById("snapBtn").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.download = `aura-${currentName.toLowerCase().replace(/\s+/g, "-")}.png`;
-      a.href = canvas.toDataURL("image/png");
-      a.click();
+      a.download = `rtgy-${curName.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.href = canvas.toDataURL("image/png"); a.click();
     });
 
-    requestAnimationFrame(render);
+    // Jelajah
+    function renderExplore() {
+      const q = (document.getElementById("searchLine").value || "").toLowerCase();
+      const el = document.getElementById("lineList");
+      const filtered = LINES.filter(l => l.toLowerCase().includes(q));
+      el.innerHTML = filtered.map((l, i) => `
+        <div class="card-item" onclick="useExploreLine(${i})">
+          <p>${l.replace(/\{n\}/g, "NAMA")}</p>
+          <span>PAKAI</span>
+        </div>
+      `).join("");
+    }
+    window.useExploreLine = function(i) {
+      document.querySelector('[data-v="view-home"]').click();
+      playLine(LINES[i], true);
+    };
+    document.getElementById("searchLine").addEventListener("input", renderExplore);
+
+    // Request
+    function getReqs() { try { return JSON.parse(localStorage.getItem(REQ_KEY) || "[]"); } catch { return []; } }
+    function renderRequests() {
+      const items = getReqs();
+      document.getElementById("reqList").innerHTML = items.map(r => `
+        <div class="card-item"><p>${r.text}</p><span>${r.by}</span></div>
+      `).join("");
+    }
+    document.getElementById("reqSave").addEventListener("click", () => {
+      const t = document.getElementById("reqText").value.trim();
+      if (!t) return;
+      const items = getReqs();
+      items.unshift({ text: t, by: user?.name || "User" });
+      localStorage.setItem(REQ_KEY, JSON.stringify(items.slice(0, 30)));
+      document.getElementById("reqText").value = "";
+      renderRequests();
+    });
+
+    // Auto-login
+    (function init() {
+      const saved = localStorage.getItem(SESSION_KEY);
+      const users = getUsers();
+      if (saved && users[saved]) enterApp(users[saved], true);
+      requestAnimationFrame(render);
+    })();
   </script>
 </body>
 </html>
