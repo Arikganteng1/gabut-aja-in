@@ -3,709 +3,351 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RIKTECNOLOGY · Aura Motion</title>
+  <title>RTGY Tap Arena</title>
   <style>
     :root {
       --bg: #080a09;
       --card: #111412;
-      --card-2: #181c19;
-      --border: #242b26;
+      --border: #232a25;
       --text: #f3f5f4;
       --muted: #94a09a;
       --accent: #ef4444;
       --accent-ink: #fff5f5;
       --wa: #22c55e;
-      --glow: rgba(239, 68, 68, 0.35);
     }
-
-    body[data-tier="premium"] {
-      --accent: #f59e0b;
-      --accent-ink: #140d02;
-      --border: #3a2e16;
-      --glow: rgba(245, 158, 11, 0.38);
-    }
-    body[data-tier="developer"] {
-      --accent: #38bdf8;
-      --accent-ink: #04131c;
-      --border: #17384a;
-      --glow: rgba(56, 189, 248, 0.42);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 82px; }
-    .wrap { max-width: 520px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); padding: 14px; }
+    .wrap { max-width: 480px; margin: 0 auto; }
 
     header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
-      background: var(--wa); color: #051309; font-weight: 900; font-size: 12px;
-      padding: 7px 10px; border-radius: 10px; letter-spacing: 0.6px; flex-shrink: 0;
+      background: var(--accent); color: var(--accent-ink); font-weight: 900;
+      padding: 7px 10px; border-radius: 10px; font-size: 12px; letter-spacing: 0.6px;
     }
-    body[data-tier="premium"] .logo,
-    body[data-tier="developer"] .logo { background: var(--accent); color: var(--accent-ink); }
-    .brand-title { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .tier-chip {
-      font-size: 10px; font-weight: 900; padding: 4px 8px; border-radius: 999px;
-      border: 1px solid var(--accent); color: var(--accent); background: rgba(255,255,255,0.04);
-    }
-    .wa-btn {
-      text-decoration: none; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
-      background: rgba(34,197,94,0.16); color: var(--wa); border: 1px solid rgba(34,197,94,0.45);
+    h1 { font-size: 17px; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .wa {
+      text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px;
+      border-radius: 999px; background: rgba(34,197,94,0.15); color: var(--wa);
+      border: 1px solid rgba(34,197,94,0.4); white-space: nowrap;
     }
 
-    .box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
-    }
-    .box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .box-head h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.3px; }
-    .box-head small { font-size: 11px; color: var(--muted); }
-
-    /* Auth */
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .tab-btn {
-      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
-    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 13px; outline: none;
+    .hud {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
       margin-bottom: 10px;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
-    textarea { min-height: 82px; resize: vertical; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; text-align: center;
+    }
+    .stat small { display: block; font-size: 10px; color: var(--muted); }
+    .stat strong { font-size: 15px; }
 
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; cursor: pointer; }
-    .check-row input { width: auto; margin: 0; accent-color: var(--accent); }
+    .arena-wrap {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: #060807;
+    }
+    canvas { width: 100%; aspect-ratio: 9 / 13; display: block; touch-action: manipulation; cursor: crosshair; }
 
-    button.main, a.main-link {
-      width: 100%; background: var(--accent); color: var(--accent-ink); border: 0;
-      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 900; cursor: pointer;
+    .overlay {
+      position: absolute; inset: 0; background: rgba(8, 10, 9, 0.86);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 22px; text-align: center; gap: 12px;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 { font-size: 24px; font-weight: 900; }
+    .overlay p { font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 320px; }
+
+    .btn {
+      background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px;
+      padding: 12px 18px; font-size: 14px; font-weight: 900; cursor: pointer;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
-    .err { color: #fca5a5; font-size: 12px; min-height: 16px; margin-top: 6px; }
+    .row { display: flex; gap: 8px; width: 100%; max-width: 320px; }
+    .btn.sec { flex: 1; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 12px; }
+    .btn.wa-btn { flex: 1; background: var(--wa); color: #051309; font-size: 12px; }
 
-    .prof {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 12px; margin-bottom: 12px;
+    .bar { display: flex; gap: 8px; margin-top: 10px; }
+    .bar button {
+      flex: 1; background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .prof strong { font-size: 13px; display: block; }
-    .prof small { font-size: 11px; color: var(--muted); }
-    .btn-xs {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .stage-wrap {
-      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
-      background: #060807; box-shadow: 0 0 28px var(--glow);
-    }
-    canvas { width: 100%; aspect-ratio: 9 / 13; display: block; }
-
-    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-    .actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    button.sec, a.sec-link {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 11px; padding: 9px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .card-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      cursor: pointer;
-    }
-    .card-item p { font-size: 12px; line-height: 1.4; }
-    .card-item span { font-size: 10px; color: var(--accent); font-weight: 800; flex-shrink: 0; }
-
-    .dev-box { display: none; border-color: var(--accent); }
-    .dev-box h3 { font-size: 14px; color: var(--accent); margin-bottom: 8px; }
-
-    nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(8, 10, 9, 0.96); border-top: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-    .nav-inner {
-      max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr);
-      padding: 6px 8px 10px; gap: 6px;
-    }
-    .nav-btn {
-      background: transparent; color: var(--muted); border: 0; border-radius: 10px;
-      padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-    }
-    .nav-btn.active { color: var(--accent); background: rgba(255,255,255,0.05); }
   </style>
 </head>
-<body data-tier="free">
+<body>
   <div class="wrap">
     <header>
       <div class="brand">
         <div class="logo">RTGY</div>
-        <div style="min-width:0;">
-          <div class="brand-title">RIKTECNOLOGY</div>
-          <div class="brand-sub">Aura Motion · Mode Tongkrongan</div>
+        <div>
+          <h1>Tap Arena</h1>
+          <div class="sub">Kejar target · Jangan sampai kena roast</div>
         </div>
       </div>
-      <div class="hdr-right">
-        <span id="tierChip" class="tier-chip">FREE</span>
-        <a class="wa-btn" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA</a>
-      </div>
+      <a class="wa" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA Channel</a>
     </header>
 
-    <!-- AUTH -->
-    <div id="authBox" class="box">
-      <div class="tabs">
-        <button id="tabDaftar" class="tab-btn active" type="button">DAFTAR DULU</button>
-        <button id="tabLogin" class="tab-btn" type="button">LOGIN</button>
-      </div>
-      <div id="nameField">
-        <label for="inName">Nama Panggilan</label>
-        <input id="inName" type="text" placeholder="Contoh: Budi, Ujang..." />
-      </div>
-      <label for="inEmail">Email</label>
-      <input id="inEmail" type="email" placeholder="nama@email.com" />
-      <label for="inPass">Password</label>
-      <input id="inPass" type="password" placeholder="Minimal 4 karakter" />
-      <label class="check-row">
-        <input id="saveLogin" type="checkbox" checked />
-        Save login (otomatis masuk lain kali)
-      </label>
-      <button id="authBtn" class="main" type="button">Daftar &amp; Masuk</button>
-      <div id="authErr" class="err"></div>
+    <div class="hud">
+      <div class="stat"><small>SKOR</small><strong id="hudScore">0</strong></div>
+      <div class="stat"><small>COMBO</small><strong id="hudCombo">0x</strong></div>
+      <div class="stat"><small>NYAWA</small><strong id="hudHp">3</strong></div>
+      <div class="stat"><small>BEST</small><strong id="hudBest">0</strong></div>
     </div>
 
-    <!-- APP -->
-    <div id="appBox" style="display:none;">
-      <div class="prof">
-        <div>
-          <strong id="profName">-</strong>
-          <small id="profMeta">Level 1 · 0 XP</small>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button id="devToggle" class="btn-xs" type="button" style="display:none;">Host</button>
-          <button id="logoutBtn" class="btn-xs" type="button">Logout</button>
-        </div>
-      </div>
+    <div class="arena-wrap">
+      <canvas id="game" width="780" height="1130"></canvas>
 
-      <!-- Panel Developer -->
-      <div id="devPanel" class="box dev-box">
-        <h3>Panel Developer · ARIK[TGY]</h3>
-        <div id="devInfo" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
-        <label for="devTargetEmail">Ubah Tier Akun di Perangkat Ini</label>
-        <select id="devTargetEmail"></select>
-        <select id="devTargetRole">
-          <option value="free">FREE (Member)</option>
-          <option value="premium">PREMIUM (Gold)</option>
-          <option value="developer">DEVELOPER</option>
-        </select>
-        <div class="actions-2">
-          <button id="devApplyRole" class="sec" type="button">Simpan Tier</button>
-          <button id="devResetAll" class="sec" type="button">Reset Akun</button>
+      <div id="overlay" class="overlay">
+        <h2 id="ovTitle">SIAP NGEBUT?</h2>
+        <p id="ovDesc">Tap lingkaran merah sebelum waktunya habis. Jangan tap decoy abu-abu.</p>
+        <button id="startBtn" class="btn" type="button">Mulai Main</button>
+        <div id="shareRow" class="row" style="display:none;">
+          <button id="copyScore" class="btn sec" type="button">Copy Skor</button>
+          <a id="waShare" class="btn wa-btn" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Share WA</a>
         </div>
       </div>
+    </div>
 
-      <!-- MENU 1: BERANDA (BEDA KOLOM) -->
-      <section id="view-home" class="view active">
-        <!-- Kolom 1: Kontrol & Mode -->
-        <div class="box">
-          <div class="box-head">
-            <h2>KOLOM 1 · KONTROL</h2>
-            <small id="sfxStatus">SFX: OFF</small>
-          </div>
-
-          <div class="grid2">
-            <div>
-              <label for="playMode">Mode</label>
-              <select id="playMode">
-                <option value="solo">Solo (1 Nama)</option>
-                <option value="vs">VS Arena (2 Nama)</option>
-              </select>
-            </div>
-            <div>
-              <label for="dialect">Logat</label>
-              <select id="dialect">
-                <option value="indo">Indo Santai</option>
-                <option value="bodor">Bodor Sunda-Banten</option>
-              </select>
-            </div>
-          </div>
-
-          <input id="targetName" type="text" placeholder="Nama utama (contoh: Budi)..." />
-          <input id="enemyName" type="text" placeholder="Nama lawan VS (contoh: Ken)..." style="display:none;" />
-
-          <div id="motionRow" style="display:none;">
-            <label for="motionStyle">Gaya Animasi</label>
-            <select id="motionStyle">
-              <option value="shake">Shake Slam</option>
-              <option value="glitch">Glitch RGB</option>
-              <option value="pulse">Host Pulse</option>
-            </select>
-          </div>
-
-          <div class="actions-2" style="margin-top:0;margin-bottom:10px;">
-            <button id="sfxBtn" class="sec" type="button">Toggle SFX</button>
-            <button id="replayBtn" class="sec" type="button">Ulangi Animasi</button>
-          </div>
-
-          <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
-        </div>
-
-        <!-- Kolom 2: Stage Canvas -->
-        <div class="box">
-          <div class="box-head">
-            <h2>KOLOM 2 · STAGE</h2>
-            <small>Live Canvas</small>
-          </div>
-          <div class="stage-wrap">
-            <canvas id="stage" width="900" height="1300"></canvas>
-          </div>
-          <div class="actions">
-            <button id="copyBtn" class="sec" type="button">Copy</button>
-            <a id="waShareLink" class="sec-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Share WA</a>
-            <button id="snapBtn" class="sec" type="button">Simpan</button>
-            <button id="quickAgain" class="sec" type="button">Acak</button>
-          </div>
-        </div>
-
-        <!-- Kolom 3: Riwayat Lokal -->
-        <div class="box">
-          <div class="box-head">
-            <h2>KOLOM 3 · KORBAN TERAKHIR</h2>
-            <button id="clearHistBtn" class="btn-xs" type="button">Hapus</button>
-          </div>
-          <div id="histList" class="list"></div>
-        </div>
-      </section>
-
-      <!-- MENU 2: REQUEST -->
-      <section id="view-request" class="view">
-        <div class="box">
-          <label for="reqText">Request Nama / Ide Kalimat</label>
-          <textarea id="reqText" placeholder="Tulis nama teman atau ide kalimat baru..."></textarea>
-          <button id="reqSave" class="main" type="button">Simpan Request</button>
-          <a class="main-link" style="margin-top:8px;background:var(--wa);color:#051309;" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Buka Saluran WhatsApp RTGY</a>
-          <div id="reqList" class="list" style="margin-top:12px;"></div>
-        </div>
-      </section>
+    <div class="bar">
+      <button id="sfxToggle" type="button">SFX: OFF</button>
+      <button id="resetBest" type="button">Reset Best</button>
     </div>
   </div>
 
-  <!-- BOTTOM NAV (2 MENU) -->
-  <nav id="bottomNav" class="bottom" style="display:none;">
-    <div class="nav-inner">
-      <button class="nav-btn active" data-v="view-home"><span>🏠</span>Beranda</button>
-      <button class="nav-btn" data-v="view-request"><span>➕</span>Request</button>
-    </div>
-  </nav>
-
   <script>
-    const DEV_EMAIL = "arikstor999@gmail.com";
-    const DEV_NAME = "ARIK[TGY]";
-    const USERS_KEY = "rtgy_users_v3";
-    const SESSION_KEY = "rtgy_session_v3";
-    const REQ_KEY = "rtgy_requests_v3";
-    const HIST_KEY = "rtgy_history_v3";
+    const BEST_KEY = "rtgy_tap_best_v1";
+    const ROASTS = [
+      "Refleks lu kalah cepet sama loading sinyal di kampung, monyet.",
+      "Baru segini udah miss? Tangan lu kaku atau kebanyakan rebahan, anjing?",
+      "Targetnya diem aja loh, kok masih kelewat, nyet?",
+      "Fokus lu tipis banget, goblog—pantesan chat penting sering ke-skip."
+    ];
 
-    const LINES = {
-      indo: [
-        "{n}, wacana lu udah kayak proyek negara—dibahas terus, jadinya kagak, monyet.",
-        "Hoki {n} tipis banget anjing, nemu casan yang kagak kendor aja udah kayak menang lotre.",
-        "Kalau {n} bilang 'otw', itu artinya baru nyari handuk belum mandi, nyet.",
-        "{n}, muka lu keliatan sibuk banget padahal dari tadi cuma scroll sambil ngeluh capek, goblog.",
-        "Batas sabar grup udah merah buat {n}, ditanya malah jawab 'terserah' mulu, anjir.",
-        "{n} itu rajin banget—rajin ngantuk pas jam penting, rajin melek jam 2 pagi, kocak.",
-        "Otak {n} kayak sinyal di kampung anjing, pas lagi dibutuhin malah ilang.",
-        "{n}, gaya lu udah kayak bos besar padahal saldo masih mikir dua kali buat beli es teh, nyet.",
-        "Kalau nyari yang paling jago bikin alasan, {n} juara bertahan tanpa perlu tanding, monyet.",
-        "Masa depan {n} sebenernya cerah, cuma ketutupan hobi nunda sama tidur siang kelewatan, goblog.",
-        "{n} itu tipe orang yang ngomong 'hemat' tapi tiap malam pesen makan online, anjing.",
-        "Chat penting kagak dibales, giliran ada gosip {n} paling depan, dasar monyet.",
-        "Hati-hati kalau {n} udah bilang 'tenang aja', biasanya malah makin ribet, nyet.",
-        "{n}, badan lu udah kayak batu di kasur—susah gerak kecuali pas diajak makan gratis.",
-        "Dompet {n} sama kesabaran orang sekitar punya kesamaan: sama-sama udah kritis, anjir.",
-        "Kalau {n} jadi alarm, dunia pasti udah telat semua gara-gara kebanyakan snooze, goblog.",
-        "{n} ngakunya gabut, padahal kerjaan numpuk udah kayak cucian seminggu kagak disentuh.",
-        "Niat {n} buat berubah cuma bertahan 15 menit, abis itu balik rebahan lagi, monyet.",
-        "{n}, lu itu bukti nyata kalau kebanyakan wacana bisa bikin umur nambah tanpa hasil, nyet.",
-        "Aura {n} hari ini suram banget anjing, mending tidur lagi daripada bikin masalah baru."
-      ],
-      bodor: [
-        "{n}, wacana sia geus siga proyek nagara—diomongkeun wae, jadina euweuh, monyet.",
-        "Hoki {n} ipis pisan anjing, manggih casan teu logor ge geus siga meunang undian.",
-        "Lamun {n} ngomong 'otw', eta mah kakara neangan anduk can mandi, nyet.",
-        "{n}, beungeut sia siga sibuk pisan padahal ti tadi ukur scroll bari ngeluh, goblog.",
-        "Sabar grup geus beureum keur {n}, ditanya kalah 'kumaha sia' wae, anjir.",
-        "Otak {n} siga sinyal di lembur anjing, pas dibutuhkeun kalah leungit."
-      ]
-    };
-    const TAGS = ["RAW MODE", "NO FILTER", "AKRAB PARAH", "KELEWAT JELAS"];
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const overlay = document.getElementById("overlay");
 
-    let mode = "daftar";
-    let user = null;
-    let sfxOn = false;
+    let running = false;
+    let score = 0, combo = 0, hp = 3;
+    let best = Number(localStorage.getItem(BEST_KEY) || 0);
+    let sfx = false;
+    let shake = 0;
+    let popups = [];
+    let targets = [];
+    let spawnTimer = 0;
+    let lastTime = performance.now();
+    let lastRoast = "";
 
-    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch { return {}; } }
-    function setUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
-    function getHist() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch { return []; } }
-    function setHist(h) { localStorage.setItem(HIST_KEY, JSON.stringify(h)); }
-    function getReqs() { try { return JSON.parse(localStorage.getItem(REQ_KEY) || "[]"); } catch { return []; } }
-
-    function playBeep() {
-      if (!sfxOn) return;
+    function beep(freq, dur = 0.08) {
+      if (!sfx) return;
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
-        const ctxA = new AC();
-        const o = ctxA.createOscillator();
-        const g = ctxA.createGain();
-        o.type = "sawtooth";
-        o.frequency.setValueAtTime(190, ctxA.currentTime);
-        o.frequency.exponentialRampToValueAtTime(75, ctxA.currentTime + 0.14);
-        g.gain.setValueAtTime(0.08, ctxA.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctxA.currentTime + 0.15);
-        o.connect(g); g.connect(ctxA.destination);
-        o.start(); o.stop(ctxA.currentTime + 0.16);
+        const c = new AC();
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + dur);
       } catch {}
     }
 
-    function applyTierUI() {
-      const role = user?.role || "free";
-      document.body.dataset.tier = role;
-      document.getElementById("tierChip").textContent = role.toUpperCase();
-
-      const isDev = role === "developer";
-      const isPrem = role === "premium" || isDev;
-      document.getElementById("motionRow").style.display = isPrem ? "block" : "none";
-      document.getElementById("devToggle").style.display = isDev ? "inline-flex" : "none";
-      if (!isDev) document.getElementById("devPanel").style.display = "none";
-
-      const lvl = isDev ? 99 : Math.floor((user?.xp || 0) / 30) + 1;
-      document.getElementById("profName").textContent = `${user?.name || "-"} · ${role.toUpperCase()}`;
-      document.getElementById("profMeta").textContent = isDev
-        ? `Level 99 · Tuan Rumah Web · ${user.email}`
-        : `Level ${lvl} · ${user?.xp || 0} XP · ${user?.email || ""}`;
-
-      if (isDev) {
-        const users = getUsers();
-        document.getElementById("devTargetEmail").innerHTML = Object.values(users)
-          .map(u => `<option value="${u.email}">${u.name} (${u.role})</option>`).join("");
-        document.getElementById("devInfo").textContent = `Total akun tersimpan: ${Object.keys(users).length}`;
-      }
+    function syncHud() {
+      document.getElementById("hudScore").textContent = score;
+      document.getElementById("hudCombo").textContent = `${combo}x`;
+      document.getElementById("hudHp").textContent = hp;
+      document.getElementById("hudBest").textContent = best;
     }
 
-    function setAuthTab(m) {
-      mode = m;
-      document.getElementById("tabDaftar").classList.toggle("active", m === "daftar");
-      document.getElementById("tabLogin").classList.toggle("active", m === "login");
-      document.getElementById("nameField").style.display = m === "daftar" ? "block" : "none";
-      document.getElementById("authBtn").textContent = m === "daftar" ? "Daftar & Masuk" : "Masuk";
-      document.getElementById("authErr").textContent = "";
-    }
-    document.getElementById("tabDaftar").addEventListener("click", () => setAuthTab("daftar"));
-    document.getElementById("tabLogin").addEventListener("click", () => setAuthTab("login"));
-
-    function enterApp(u, remember) {
-      user = u;
-      if (remember) localStorage.setItem(SESSION_KEY, u.email);
-      else localStorage.removeItem(SESSION_KEY);
-      document.getElementById("authBox").style.display = "none";
-      document.getElementById("appBox").style.display = "block";
-      document.getElementById("bottomNav").style.display = "block";
-      applyTierUI();
-      renderHistory();
-      renderRequests();
-    }
-
-    document.getElementById("authBtn").addEventListener("click", () => {
-      const email = document.getElementById("inEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("inPass").value.trim();
-      const name = document.getElementById("inName").value.trim();
-      const remember = document.getElementById("saveLogin").checked;
-      const err = document.getElementById("authErr");
-
-      if (!email.includes("@")) { err.textContent = "Email tidak valid."; return; }
-      if (pass.length < 4) { err.textContent = "Password minimal 4 karakter."; return; }
-
-      const users = getUsers();
-      const isHost = email === DEV_EMAIL;
-
-      if (mode === "daftar") {
-        if (users[email]) { err.textContent = "Email sudah terdaftar, pakai LOGIN."; return; }
-        users[email] = {
-          email, pass,
-          name: isHost ? DEV_NAME : (name || email.split("@")[0]),
-          role: isHost ? "developer" : "free",
-          xp: isHost ? 9999 : 0
-        };
-        setUsers(users);
-        enterApp(users[email], remember);
-      } else {
-        const found = users[email];
-        if (!found) { err.textContent = "Akun belum ada, DAFTAR DULU."; return; }
-        if (found.pass !== pass) { err.textContent = "Password salah."; return; }
-        if (isHost) { found.name = DEV_NAME; found.role = "developer"; setUsers(users); }
-        enterApp(found, remember);
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      user = null;
-      localStorage.removeItem(SESSION_KEY);
-      document.body.dataset.tier = "free";
-      document.getElementById("appBox").style.display = "none";
-      document.getElementById("bottomNav").style.display = "none";
-      document.getElementById("authBox").style.display = "block";
-    });
-
-    document.getElementById("devToggle").addEventListener("click", () => {
-      const p = document.getElementById("devPanel");
-      p.style.display = p.style.display === "block" ? "none" : "block";
-      applyTierUI();
-    });
-
-    document.getElementById("devApplyRole").addEventListener("click", () => {
-      const users = getUsers();
-      const target = document.getElementById("devTargetEmail").value;
-      const role = document.getElementById("devTargetRole").value;
-      if (users[target]) {
-        users[target].role = target === DEV_EMAIL ? "developer" : role;
-        setUsers(users);
-        if (user?.email === target) user = users[target];
-        applyTierUI();
-      }
-    });
-
-    document.getElementById("devResetAll").addEventListener("click", () => {
-      localStorage.removeItem(USERS_KEY);
-      localStorage.removeItem(SESSION_KEY);
-      location.reload();
-    });
-
-    // Bottom nav (2 menu)
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.v).classList.add("active");
+    function spawnTarget() {
+      const speedMult = 1 + Math.min(2.2, score / 250);
+      const isDecoy = Math.random() < 0.24;
+      const r = isDecoy ? 56 : Math.max(44, 68 - Math.min(20, score * 0.08));
+      targets.push({
+        x: r + 40 + Math.random() * (canvas.width - (r + 40) * 2),
+        y: r + 90 + Math.random() * (canvas.height - (r + 160) * 2),
+        r,
+        isDecoy,
+        life: 1,
+        decay: (0.55 + Math.random() * 0.25) * speedMult
       });
-    });
-
-    // Mode VS toggle
-    document.getElementById("playMode").addEventListener("change", e => {
-      document.getElementById("enemyName").style.display = e.target.value === "vs" ? "block" : "none";
-    });
-
-    // SFX toggle
-    document.getElementById("sfxBtn").addEventListener("click", () => {
-      sfxOn = !sfxOn;
-      document.getElementById("sfxStatus").textContent = `SFX: ${sfxOn ? "ON" : "OFF"}`;
-      if (sfxOn) playBeep();
-    });
-
-    // Canvas
-    const canvas = document.getElementById("stage");
-    const ctx = canvas.getContext("2d");
-    let curHeader = "RTGY", curTag = TAGS[0], curLine = "Ketik nama lalu tekan Mainkan Animasi.", curScore = 19;
-    let startT = performance.now(), shake = 0;
-
-    const particles = Array.from({ length: 44 }, () => ({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: Math.random() * 3.5 + 1, vy: -(Math.random() * 2.4 + 0.7), a: Math.random() * 0.7 + 0.2
-    }));
-
-    function updateWaShare() {
-      const text = encodeURIComponent(`${curHeader} [Hoki ${curScore}%]: "${curLine}"`);
-      document.getElementById("waShareLink").href = `https://api.whatsapp.com/send?text=${text}`;
     }
 
-    function playAnim(newPick = true, preset = null) {
-      const m = document.getElementById("playMode").value;
-      const d = document.getElementById("dialect").value;
-      const n1 = (document.getElementById("targetName").value.trim() || "Kamu").toUpperCase();
-      const n2 = (document.getElementById("enemyName").value.trim() || "Lawan").toUpperCase();
+    function startGame() {
+      score = 0; combo = 0; hp = 3;
+      targets = []; popups = []; spawnTimer = 0; shake = 0;
+      running = true;
+      overlay.classList.add("hidden");
+      document.getElementById("shareRow").style.display = "none";
+      syncHud();
+      spawnTarget();
+      beep(420, 0.1);
+    }
 
-      if (preset) {
-        curHeader = preset.header;
-        curLine = preset.line;
-        curScore = preset.score;
-        curTag = preset.tag;
-      } else if (newPick) {
-        const pool = LINES[d] || LINES.indo;
-        const tpl = pool[Math.floor(Math.random() * pool.length)];
-        curHeader = m === "vs" ? `${n1} VS ${n2}` : n1;
-        curLine = tpl.replace(/\{n\}/g, n1);
-        curTag = m === "vs" ? "VS ARENA" : TAGS[Math.floor(Math.random() * TAGS.length)];
-        curScore = Math.floor(Math.random() * 42) + 6;
+    function endGame() {
+      running = false;
+      if (score > best) {
+        best = score;
+        localStorage.setItem(BEST_KEY, String(best));
+      }
+      syncHud();
+      lastRoast = ROASTS[Math.floor(Math.random() * ROASTS.length)];
+      document.getElementById("ovTitle").textContent = `SKOR ${score}`;
+      document.getElementById("ovDesc").textContent = lastRoast;
+      document.getElementById("startBtn").textContent = "Main Lagi";
+      document.getElementById("shareRow").style.display = "flex";
+      const msg = encodeURIComponent(`RTGY Tap Arena — Skor ${score} (Best ${best}). "${lastRoast}"`);
+      document.getElementById("waShare").href = `https://api.whatsapp.com/send?text=${msg}`;
+      overlay.classList.remove("hidden");
+      beep(120, 0.22);
+    }
 
-        const hist = getHist();
-        hist.unshift({ header: curHeader, line: curLine, score: curScore, tag: curTag });
-        setHist(hist.slice(0, 12));
-        renderHistory();
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!running) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
 
-        if (user && user.role === "free") {
-          const users = getUsers();
-          user.xp = (user.xp || 0) + 10;
-          users[user.email] = user;
-          setUsers(users);
-          applyTierUI();
+      let hitIdx = -1;
+      for (let i = targets.length - 1; i >= 0; i--) {
+        const t = targets[i];
+        if (Math.hypot(x - t.x, y - t.y) <= t.r + 18) { hitIdx = i; break; }
+      }
+
+      if (hitIdx === -1) {
+        combo = 0; hp -= 1; shake = 10;
+        popups.push({ x, y, text: "MISS!", color: "#ef4444", life: 1 });
+        beep(170, 0.09);
+        syncHud();
+        if (hp <= 0) endGame();
+        return;
+      }
+
+      const t = targets[hitIdx];
+      targets.splice(hitIdx, 1);
+
+      if (t.isDecoy) {
+        combo = 0; hp -= 1; shake = 16;
+        popups.push({ x: t.x, y: t.y, text: "KENA DECOY!", color: "#f59e0b", life: 1 });
+        beep(130, 0.14);
+        syncHud();
+        if (hp <= 0) endGame();
+      } else {
+        combo += 1;
+        const pts = 10 + Math.min(30, combo * 2);
+        score += pts;
+        popups.push({ x: t.x, y: t.y, text: `+${pts}`, color: "#22c55e", life: 1 });
+        beep(520 + Math.min(400, combo * 25), 0.06);
+        syncHud();
+      }
+    });
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (running) {
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnTarget();
+          spawnTimer = Math.max(0.36, 0.92 - score * 0.002);
+        }
+
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const t = targets[i];
+          t.life -= t.decay * dt;
+          if (t.life <= 0) {
+            targets.splice(i, 1);
+            if (!t.isDecoy) {
+              combo = 0; hp -= 1; shake = 12;
+              syncHud();
+              if (hp <= 0) { endGame(); break; }
+            }
+          }
         }
       }
-      updateWaShare();
-      startT = performance.now();
-      shake = user?.role === "developer" ? 18 : user?.role === "premium" ? 12 : 8;
-      playBeep();
-    }
-
-    function wrapLines(text, maxW) {
-      const words = text.split(/\s+/), lines = [];
-      let line = "";
-      for (const w of words) {
-        const t = line ? `${line} ${w}` : w;
-        if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
-
-    function render(now) {
-      const elapsed = (now - startT) / 1000;
-      const w = canvas.width, h = canvas.height;
-      const role = user?.role || "free";
-      const accent = role === "developer" ? "#38bdf8" : role === "premium" ? "#f59e0b" : "#ef4444";
-      const style = document.getElementById("motionStyle")?.value || "shake";
 
       ctx.save();
-      if (style === "shake" && shake > 0.2) {
+      if (shake > 0.3) {
         ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-        shake *= 0.88;
+        shake *= 0.86;
       }
 
-      ctx.fillStyle = "#080a09";
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#060807";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const rad = (style === "pulse" ? 260 : 210) + Math.sin(now * 0.005) * 45;
-      const grad = ctx.createRadialGradient(w / 2, h * 0.34, 20, w / 2, h * 0.34, rad);
-      grad.addColorStop(0, role === "developer" ? "rgba(56,189,248,0.42)" : role === "premium" ? "rgba(245,158,11,0.38)" : "rgba(239,68,68,0.36)");
-      grad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      // Grid tipis
+      ctx.strokeStyle = "rgba(255,255,255,0.03)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < canvas.width; gx += 65) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke(); }
+      for (let gy = 0; gy < canvas.height; gy += 65) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
 
-      particles.forEach(p => {
-        p.y += p.vy;
-        if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-        ctx.fillStyle = accent; ctx.globalAlpha = p.a;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      targets.forEach(t => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.2, t.life);
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+        ctx.fillStyle = t.isDecoy ? "#272c29" : "rgba(239,68,68,0.22)";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = t.isDecoy ? "#94a09a" : "#ef4444";
+        ctx.stroke();
+
+        // Ring timer mengecil
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.r * t.life, 0, Math.PI * 2);
+        ctx.strokeStyle = t.isDecoy ? "#e2e8f0" : "#ff6b6b";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fff";
+        ctx.font = "900 22px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(t.isDecoy ? "SKIP" : "TAP", t.x, t.y);
+        ctx.restore();
       });
-      ctx.globalAlpha = 1;
 
-      ctx.fillStyle = accent;
-      ctx.font = "800 24px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(`${curTag} · ${role.toUpperCase()}`, w / 2, 130);
-
-      const scale = 0.82 + 0.18 * Math.min(1, elapsed / 0.35);
-      ctx.save();
-      ctx.translate(w / 2, h * 0.34);
-      ctx.scale(scale, scale);
-      ctx.font = `900 ${curHeader.length > 10 ? 52 : 74}px system-ui, sans-serif`;
-      if ((style === "glitch" || role === "developer") && Math.random() < 0.14) {
-        ctx.fillStyle = "#22c55e"; ctx.fillText(curHeader, -7, 0);
-        ctx.fillStyle = "#f59e0b"; ctx.fillText(curHeader, 7, 0);
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const p = popups[i];
+        p.y -= 65 * dt;
+        p.life -= 1.5 * dt;
+        if (p.life <= 0) { popups.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.font = "900 30px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
       }
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(curHeader, 0, 0);
-      ctx.font = "700 30px system-ui, sans-serif";
-      ctx.fillStyle = accent;
-      ctx.fillText(`HOKI ${Math.round(curScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
+
       ctx.restore();
-
-      const typed = curLine.slice(0, Math.floor(Math.min(curLine.length, elapsed * 34)));
-      ctx.font = "700 38px system-ui, sans-serif";
-      const lines = wrapLines(typed, w - 120);
-      ctx.fillStyle = "#e8ecea";
-      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.64 + i * 54));
-
-      ctx.font = "600 22px system-ui, sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.fillText(role === "developer" ? "HOST · ARIK[TGY]" : "RIKTECNOLOGY · RTGY", w / 2, h - 65);
-      ctx.restore();
-      requestAnimationFrame(render);
+      requestAnimationFrame(loop);
     }
 
-    function renderHistory() {
-      const items = getHist();
-      const el = document.getElementById("histList");
-      if (!items.length) { el.innerHTML = '<small style="color:var(--muted);">Belum ada riwayat.</small>'; return; }
-      el.innerHTML = items.map((it, idx) => `
-        <div class="card-item" onclick="replayHist(${idx})">
-          <p><strong>${it.header}</strong> · ${it.line}</p>
-          <span>REPLAY</span>
-        </div>
-      `).join("");
-    }
-    window.replayHist = function(idx) {
-      const it = getHist()[idx];
-      if (it) playAnim(false, it);
-    };
-    document.getElementById("clearHistBtn").addEventListener("click", () => {
-      localStorage.removeItem(HIST_KEY);
-      renderHistory();
+    document.getElementById("startBtn").addEventListener("click", startGame);
+    document.getElementById("sfxToggle").addEventListener("click", () => {
+      sfx = !sfx;
+      document.getElementById("sfxToggle").textContent = `SFX: ${sfx ? "ON" : "OFF"}`;
+      if (sfx) beep(600, 0.06);
+    });
+    document.getElementById("resetBest").addEventListener("click", () => {
+      best = 0; localStorage.removeItem(BEST_KEY); syncHud();
+    });
+    document.getElementById("copyScore").addEventListener("click", () => {
+      navigator.clipboard?.writeText(`RTGY Tap Arena — Skor ${score} (Best ${best}). "${lastRoast}"`);
+      const b = document.getElementById("copyScore"); b.textContent = "Tersalin!";
+      setTimeout(() => b.textContent = "Copy Skor", 1200);
     });
 
-    document.getElementById("playBtn").addEventListener("click", () => playAnim(true));
-    document.getElementById("quickAgain").addEventListener("click", () => playAnim(true));
-    document.getElementById("replayBtn").addEventListener("click", () => playAnim(false));
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(`${curHeader} [Hoki ${curScore}%]: "${curLine}"`);
-      const b = document.getElementById("copyBtn"); b.textContent = "Tersalin!";
-      setTimeout(() => b.textContent = "Copy", 1200);
-    });
-    document.getElementById("snapBtn").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.download = `rtgy-${curHeader.toLowerCase().replace(/\s+/g, "-")}.png`;
-      a.href = canvas.toDataURL("image/png"); a.click();
-    });
-
-    function renderRequests() {
-      const items = getReqs();
-      document.getElementById("reqList").innerHTML = items.map(r => `
-        <div class="card-item"><p>${r.text}</p><span>${r.by}</span></div>
-      `).join("");
-    }
-    document.getElementById("reqSave").addEventListener("click", () => {
-      const t = document.getElementById("reqText").value.trim();
-      if (!t) return;
-      const items = getReqs();
-      items.unshift({ text: t, by: user?.name || "User" });
-      localStorage.setItem(REQ_KEY, JSON.stringify(items.slice(0, 30)));
-      document.getElementById("reqText").value = "";
-      renderRequests();
-    });
-
-    (function init() {
-      updateWaShare();
-      const saved = localStorage.getItem(SESSION_KEY);
-      const users = getUsers();
-      if (saved && users[saved]) enterApp(users[saved], true);
-      requestAnimationFrame(render);
-    })();
+    syncHud();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
