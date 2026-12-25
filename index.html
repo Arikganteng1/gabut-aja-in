@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RTGY Aura Motion · RTGY AI</title>
+  <title>AI-EL STUDIO</title>
   <style>
     :root {
       --bg: #080a09;
@@ -15,167 +15,474 @@
       --accent: #ef4444;
       --accent-ink: #fff5f5;
       --wa: #22c55e;
+      --glow: rgba(239, 68, 68, 0.35);
+    }
+
+    body[data-tier="premium"] {
+      --accent: #f59e0b;
+      --accent-ink: #140d02;
+      --border: #3a2e16;
+      --glow: rgba(245, 158, 11, 0.38);
+    }
+    body[data-tier="developer"] {
+      --accent: #38bdf8;
+      --accent-ink: #04131c;
+      --border: #17384a;
+      --glow: rgba(56, 189, 248, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 48px; }
-    .wrap { max-width: 500px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 84px; }
+    .wrap { max-width: 520px; margin: 0 auto; }
 
-    header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      background: var(--accent); color: var(--accent-ink); font-weight: 900;
-      padding: 7px 10px; border-radius: 10px; font-size: 12px; letter-spacing: 0.6px;
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
     }
-    h1 { font-size: 17px; }
-    .sub { font-size: 11px; color: var(--muted); }
-    .wa-pill {
-      text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px;
-      border-radius: 999px; background: rgba(34,197,94,0.15); color: var(--wa);
-      border: 1px solid rgba(34,197,94,0.4); white-space: nowrap;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      background: var(--accent); color: var(--accent-ink); font-weight: 900; font-size: 12px;
+      padding: 7px 10px; border-radius: 10px; letter-spacing: 0.6px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .tier-chip {
+      font-size: 10px; font-weight: 900; padding: 4px 8px; border-radius: 999px;
+      border: 1px solid var(--accent); color: var(--accent); background: rgba(255,255,255,0.04);
+    }
+    .wa-btn {
+      text-decoration: none; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      background: rgba(34,197,94,0.16); color: var(--wa); border: 1px solid rgba(34,197,94,0.45);
     }
 
     .box {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
+    /* Auth */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     input, select {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
       color: var(--text); padding: 11px 12px; border-radius: 12px; font-size: 13px; outline: none;
       margin-bottom: 10px;
     }
-    .grid2 input, .grid2 select { margin-bottom: 0; }
     input:focus, select:focus { border-color: var(--accent); }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 12px; cursor: pointer; }
+    .check-row input { width: auto; margin: 0; accent-color: var(--accent); }
 
     button.main {
       width: 100%; background: var(--accent); color: var(--accent-ink); border: 0;
       border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 900; cursor: pointer;
     }
     button.main:disabled { opacity: 0.6; cursor: wait; }
+    .err { color: #fca5a5; font-size: 12px; min-height: 16px; margin-top: 6px; }
 
-    .status { font-size: 11px; color: var(--muted); margin-top: 8px; min-height: 15px; }
+    /* Profile */
+    .prof {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .prof strong { font-size: 13px; display: block; }
+    .prof small { font-size: 11px; color: var(--muted); }
+    .btn-xs {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Chat */
+    .chat-top { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .chat-top select { margin-bottom: 0; flex: 1; }
+    .chat-log {
+      height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      background: #070908; border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+      margin-bottom: 10px;
+    }
+    .msg {
+      max-width: 84%; padding: 10px 12px; border-radius: 13px; font-size: 13px; line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .msg.ai { align-self: flex-start; background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { margin-bottom: 0; flex: 1; }
+    .send-btn {
+      background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px;
+      padding: 0 16px; font-weight: 900; font-size: 13px; cursor: pointer;
+    }
+
+    /* Canvas */
     .stage-wrap {
       border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
-      background: #060807; box-shadow: 0 0 28px rgba(239,68,68,0.28);
+      background: #060807; box-shadow: 0 0 28px var(--glow);
     }
     canvas { width: 100%; aspect-ratio: 9 / 13; display: block; }
-
     .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    button.sec, a.sec-link {
+    button.sec {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 11px; padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+
+    .dev-box { display: none; border-color: var(--accent); }
+    .dev-box h3 { font-size: 14px; color: var(--accent); margin-bottom: 8px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Bottom nav */
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(8, 10, 9, 0.96); border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr);
+      padding: 6px 8px 10px; gap: 6px;
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: 0; border-radius: 10px;
+      padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active { color: var(--accent); background: rgba(255,255,255,0.05); }
   </style>
 </head>
-<body>
+<body data-tier="free">
   <div class="wrap">
     <header>
       <div class="brand">
-        <div class="logo">RTGY</div>
-        <div>
-          <h1>Aura Motion AI</h1>
-          <div class="sub">Gemini API · Roasting dinamis + canvas</div>
+        <div class="logo">AI-EL</div>
+        <div style="min-width:0;">
+          <div class="brand-title">AI-EL STUDIO</div>
+          <div class="brand-sub">Tongkrongan AI · Motion Stage</div>
         </div>
       </div>
-      <a class="wa-pill" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA Channel</a>
+      <div class="hdr-right">
+        <span id="tierChip" class="tier-chip">FREE</span>
+        <a class="wa-btn" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA</a>
+      </div>
     </header>
 
-    <div class="box">
-      <div class="grid2">
-        <select id="mode">
-          <option value="solo">Solo (1 Nama)</option>
-          <option value="vs">VS Arena (2 Nama)</option>
-        </select>
-        <input id="habit" type="text" placeholder="Kebiasaan (opsional, mis: telat)" />
+    <!-- AUTH: DAFTAR DULU / LOGIN -->
+    <div id="authBox" class="box">
+      <div class="tabs">
+        <button id="tabDaftar" class="tab-btn active" type="button">DAFTAR DULU</button>
+        <button id="tabLogin" class="tab-btn" type="button">LOGIN</button>
+      </div>
+      <div id="nameField">
+        <label for="inName">Nama Panggilan</label>
+        <input id="inName" type="text" placeholder="Contoh: Budi, Ujang..." />
+      </div>
+      <label for="inEmail">Email</label>
+      <input id="inEmail" type="email" placeholder="nama@email.com" />
+      <label for="inPass">Password</label>
+      <input id="inPass" type="password" placeholder="Minimal 4 karakter" />
+      <label class="check-row">
+        <input id="saveLogin" type="checkbox" checked />
+        Save login (otomatis masuk lain kali)
+      </label>
+      <button id="authBtn" class="main" type="button">Daftar &amp; Masuk</button>
+      <div id="authErr" class="err"></div>
+    </div>
+
+    <!-- APP -->
+    <div id="appBox" style="display:none;">
+      <div class="prof">
+        <div>
+          <strong id="profName">-</strong>
+          <small id="profMeta">Level 1 · 0 XP</small>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="devToggle" class="btn-xs" type="button" style="display:none;">Host</button>
+          <button id="logoutBtn" class="btn-xs" type="button">Logout</button>
+        </div>
       </div>
 
-      <input id="name" type="text" placeholder="Ketik nama target..." />
-      <input id="enemy" type="text" placeholder="Ketik nama lawan VS..." style="display:none;" />
+      <!-- Panel Developer (ARIK[TGY]) -->
+      <div id="devPanel" class="box dev-box">
+        <h3>Panel Developer · ARIK[TGY]</h3>
+        <div id="devInfo" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+        <select id="devTargetEmail"></select>
+        <select id="devTargetRole">
+          <option value="free">FREE</option>
+          <option value="premium">PREMIUM</option>
+          <option value="developer">DEVELOPER</option>
+        </select>
+        <div class="row2">
+          <button id="devApplyRole" class="sec" type="button">Simpan Tier</button>
+          <button id="devResetAll" class="sec" type="button">Reset Akun</button>
+        </div>
+      </div>
 
-      <button id="playBtn" class="main" type="button">Roast Pakai Gemini</button>
-      <div id="status" class="status">Siap.</div>
-    </div>
+      <!-- MENU 1: CHAT TONGKRONGAN -->
+      <section id="view-chat" class="view active">
+        <div class="box">
+          <div class="chat-top">
+            <select id="chatStyle">
+              <option value="akrab">Akrab Ngegas</option>
+              <option value="bodor">Bodor Sunda-Banten</option>
+            </select>
+            <button id="clearChat" class="btn-xs" type="button">Clear</button>
+          </div>
 
-    <div class="stage-wrap">
-      <canvas id="stage" width="900" height="1300"></canvas>
-    </div>
+          <div id="chatLog" class="chat-log"></div>
 
-    <div class="actions">
-      <button id="copyBtn" class="sec" type="button">Copy Teks</button>
-      <a id="waShare" class="sec-link" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Share WA</a>
-      <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Ketik chat buat di-roast AI..." autocomplete="off" />
+            <button class="send-btn" type="submit">Kirim</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- MENU 2: AURA MOTION -->
+      <section id="view-motion" class="view">
+        <div class="box">
+          <input id="targetName" type="text" placeholder="Ketik nama yang mau di-animasi..." />
+          <button id="playBtn" class="main" type="button">Mainkan Animasi</button>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="stage" width="900" height="1300"></canvas>
+        </div>
+        <div class="actions">
+          <button id="replayBtn" class="sec" type="button">Ulangi</button>
+          <button id="copyBtn" class="sec" type="button">Copy Teks</button>
+          <button id="snapBtn" class="sec" type="button">Simpan Frame</button>
+        </div>
+      </section>
     </div>
   </div>
 
+  <nav id="bottomNav" class="bottom" style="display:none;">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-v="view-chat"><span>💬</span>Chat AI</button>
+      <button class="nav-btn" data-v="view-motion"><span>⚡</span>Aura Motion</button>
+    </div>
+  </nav>
+
   <script>
-    const FALLBACK = [
+    const DEV_EMAIL = "arikstor999@gmail.com";
+    const DEV_NAME = "ARIK[TGY]";
+    const USERS_KEY = "aiel_users_v1";
+    const SESSION_KEY = "aiel_session_v1";
+    const CHAT_KEY = "aiel_chat_v1";
+
+    let mode = "daftar";
+    let user = null;
+    let chatHistory = [];
+
+    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch { return {}; } }
+    function setUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    function applyTierUI() {
+      const role = user?.role || "free";
+      document.body.dataset.tier = role;
+      document.getElementById("tierChip").textContent = role.toUpperCase();
+      const isDev = role === "developer";
+      document.getElementById("devToggle").style.display = isDev ? "inline-flex" : "none";
+      if (!isDev) document.getElementById("devPanel").style.display = "none";
+
+      const lvl = isDev ? 99 : Math.floor((user?.xp || 0) / 30) + 1;
+      document.getElementById("profName").textContent = `${user?.name || "-"} · ${role.toUpperCase()}`;
+      document.getElementById("profMeta").textContent = isDev
+        ? `Level 99 · Host AI-EL STUDIO · ${user.email}`
+        : `Level ${lvl} · ${user?.xp || 0} XP · ${user?.email || ""}`;
+
+      if (isDev) {
+        const users = getUsers();
+        document.getElementById("devTargetEmail").innerHTML = Object.values(users)
+          .map(u => `<option value="${u.email}">${u.name} (${u.role})</option>`).join("");
+        document.getElementById("devInfo").textContent = `Total akun tersimpan: ${Object.keys(users).length}`;
+      }
+    }
+
+    function setAuthTab(m) {
+      mode = m;
+      document.getElementById("tabDaftar").classList.toggle("active", m === "daftar");
+      document.getElementById("tabLogin").classList.toggle("active", m === "login");
+      document.getElementById("nameField").style.display = m === "daftar" ? "block" : "none";
+      document.getElementById("authBtn").textContent = m === "daftar" ? "Daftar & Masuk" : "Masuk";
+      document.getElementById("authErr").textContent = "";
+    }
+    document.getElementById("tabDaftar").addEventListener("click", () => setAuthTab("daftar"));
+    document.getElementById("tabLogin").addEventListener("click", () => setAuthTab("login"));
+
+    function renderChat() {
+      const log = document.getElementById("chatLog");
+      if (!chatHistory.length) {
+        log.innerHTML = `<div class="msg ai">Selamat datang di AI-EL STUDIO. Mau di-roast soal apa hari ini, monyet?</div>`;
+        return;
+      }
+      log.innerHTML = chatHistory.map(m =>
+        `<div class="msg ${m.role === "user" ? "user" : "ai"}">${m.text}</div>`
+      ).join("");
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function enterApp(u, remember) {
+      user = u;
+      if (remember) localStorage.setItem(SESSION_KEY, u.email);
+      else localStorage.removeItem(SESSION_KEY);
+      try { chatHistory = JSON.parse(localStorage.getItem(`${CHAT_KEY}_${u.email}`) || "[]"); } catch { chatHistory = []; }
+      document.getElementById("authBox").style.display = "none";
+      document.getElementById("appBox").style.display = "block";
+      document.getElementById("bottomNav").style.display = "block";
+      applyTierUI();
+      renderChat();
+    }
+
+    document.getElementById("authBtn").addEventListener("click", () => {
+      const email = document.getElementById("inEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("inPass").value.trim();
+      const name = document.getElementById("inName").value.trim();
+      const remember = document.getElementById("saveLogin").checked;
+      const err = document.getElementById("authErr");
+
+      if (!email.includes("@")) { err.textContent = "Email tidak valid."; return; }
+      if (pass.length < 4) { err.textContent = "Password minimal 4 karakter."; return; }
+
+      const users = getUsers();
+      const isHost = email === DEV_EMAIL;
+
+      if (mode === "daftar") {
+        if (users[email]) { err.textContent = "Email sudah terdaftar, pakai LOGIN."; return; }
+        users[email] = {
+          email, pass,
+          name: isHost ? DEV_NAME : (name || email.split("@")[0]),
+          role: isHost ? "developer" : "free",
+          xp: isHost ? 9999 : 0
+        };
+        setUsers(users);
+        enterApp(users[email], remember);
+      } else {
+        const found = users[email];
+        if (!found) { err.textContent = "Akun belum ada, DAFTAR DULU."; return; }
+        if (found.pass !== pass) { err.textContent = "Password salah."; return; }
+        if (isHost) { found.name = DEV_NAME; found.role = "developer"; setUsers(users); }
+        enterApp(found, remember);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      user = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.body.dataset.tier = "free";
+      document.getElementById("appBox").style.display = "none";
+      document.getElementById("bottomNav").style.display = "none";
+      document.getElementById("authBox").style.display = "block";
+    });
+
+    document.getElementById("devToggle").addEventListener("click", () => {
+      const p = document.getElementById("devPanel");
+      p.style.display = p.style.display === "block" ? "none" : "block";
+      applyTierUI();
+    });
+
+    document.getElementById("devApplyRole").addEventListener("click", () => {
+      const users = getUsers();
+      const target = document.getElementById("devTargetEmail").value;
+      const role = document.getElementById("devTargetRole").value;
+      if (users[target]) {
+        users[target].role = target === DEV_EMAIL ? "developer" : role;
+        setUsers(users);
+        if (user?.email === target) user = users[target];
+        applyTierUI();
+      }
+    });
+
+    document.getElementById("devResetAll").addEventListener("click", () => {
+      localStorage.removeItem(USERS_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    // Bottom nav
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.v).classList.add("active");
+      });
+    });
+
+    // Chat submit
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text || !user) return;
+      inp.value = "";
+
+      chatHistory.push({ role: "user", text });
+      renderChat();
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: chatHistory,
+            style: document.getElementById("chatStyle").value
+          })
+        });
+        const data = await res.json();
+        const reply = res.ok && data.reply
+          ? data.reply
+          : `Fallback tongkrongan: ${text} doang? Wacana lu udah kayak sinyal kampung, anjing.`;
+        chatHistory.push({ role: "model", text: reply });
+      } catch {
+        chatHistory.push({ role: "model", text: "API lagi ngambek, coba lagi bentar, nyet." });
+      }
+
+      localStorage.setItem(`${CHAT_KEY}_${user.email}`, JSON.stringify(chatHistory.slice(-40)));
+      if (user.role === "free") {
+        const users = getUsers();
+        user.xp = (user.xp || 0) + 5;
+        users[user.email] = user;
+        setUsers(users);
+        applyTierUI();
+      }
+      renderChat();
+    });
+
+    document.getElementById("clearChat").addEventListener("click", () => {
+      if (!user) return;
+      chatHistory = [];
+      localStorage.removeItem(`${CHAT_KEY}_${user.email}`);
+      renderChat();
+    });
+
+    // Aura Motion Canvas
+    const LINES = [
       "{n}, wacana lu udah kayak proyek negara—dibahas terus, jadinya kagak, monyet.",
       "Hoki {n} tipis banget anjing, nemu casan kagak kendor aja udah kayak menang lotre.",
       "{n}, gaya lu udah kayak bos besar padahal saldo masih mikir dua kali buat es teh, nyet."
     ];
-
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
+    let curName = "AI-EL", curLine = "Ketik nama lalu tekan Mainkan Animasi.", curScore = 21;
+    let startT = performance.now(), shake = 0;
 
-    let curHeader = "RTGY";
-    let curLine = "Ketik nama lalu tekan Roast Pakai Gemini.";
-    let curScore = 24;
-    let startT = performance.now();
-    let shake = 0;
-
-    const particles = Array.from({ length: 40 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 3.5 + 1,
-      vy: -(Math.random() * 2.2 + 0.6),
-      a: Math.random() * 0.65 + 0.2
-    }));
-
-    document.getElementById("mode").addEventListener("change", (e) => {
-      document.getElementById("enemy").style.display = e.target.value === "vs" ? "block" : "none";
-    });
-
-    function updateShare() {
-      const msg = encodeURIComponent(`${curHeader} [Hoki ${curScore}%]: "${curLine}"`);
-      document.getElementById("waShare").href = `https://api.whatsapp.com/send?text=${msg}`;
-    }
-
-    async function runRoast() {
-      const btn = document.getElementById("playBtn");
-      const status = document.getElementById("status");
-      const mode = document.getElementById("mode").value;
-      const name = (document.getElementById("name").value.trim() || "Kamu").toUpperCase();
-      const enemy = (document.getElementById("enemy").value.trim() || "Lawan").toUpperCase();
-      const habit = document.getElementById("habit").value.trim();
-
-      curHeader = mode === "vs" ? `${name} VS ${enemy}` : name;
-      curScore = Math.floor(Math.random() * 42) + 6;
-      btn.disabled = true;
-      status.textContent = "Minta kalimat ke Gemini...";
-
-      try {
-        const res = await fetch("/api/roast", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, enemy, habit, mode })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.line) throw new Error(data.error || "Limit / error");
-        curLine = data.line;
-        status.textContent = "Live dari Gemini AI Studio.";
-      } catch (err) {
-        const tpl = FALLBACK[Math.floor(Math.random() * FALLBACK.length)];
-        curLine = tpl.replace(/\{n\}/g, name);
-        status.textContent = `Fallback lokal (${err.message}).`;
-      } finally {
-        btn.disabled = false;
-        startT = performance.now();
-        shake = 15;
-        updateShare();
+    function playMotion(newPick = true) {
+      curName = (document.getElementById("targetName").value.trim() || "Kamu").toUpperCase();
+      if (newPick) {
+        curLine = LINES[Math.floor(Math.random() * LINES.length)].replace(/\{n\}/g, curName);
+        curScore = Math.floor(Math.random() * 42) + 6;
       }
+      startT = performance.now();
+      shake = 14;
     }
 
     function wrapLines(text, maxW) {
@@ -183,90 +490,59 @@
       let line = "";
       for (const w of words) {
         const t = line ? `${line} ${w}` : w;
-        if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; }
-        else line = t;
+        if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
       }
       if (line) lines.push(line);
       return lines;
     }
 
-    function render(now) {
+    function renderMotion(now) {
       const elapsed = (now - startT) / 1000;
       const w = canvas.width, h = canvas.height;
-      const accent = "#ef4444";
+      const role = user?.role || "free";
+      const accent = role === "developer" ? "#38bdf8" : role === "premium" ? "#f59e0b" : "#ef4444";
 
       ctx.save();
-      if (shake > 0.2) {
-        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-        shake *= 0.88;
-      }
+      if (shake > 0.2) { ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= 0.88; }
+      ctx.fillStyle = "#080a09"; ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = "#080a09";
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = accent; ctx.font = "800 22px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`AI-EL STUDIO · ${role.toUpperCase()}`, w / 2, 130);
 
-      const grad = ctx.createRadialGradient(w / 2, h * 0.34, 20, w / 2, h * 0.34, 230 + Math.sin(now * 0.005) * 40);
-      grad.addColorStop(0, "rgba(239,68,68,0.38)");
-      grad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      particles.forEach(p => {
-        p.y += p.vy;
-        if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-        ctx.fillStyle = accent; ctx.globalAlpha = p.a;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = accent;
-      ctx.font = "800 22px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("GEMINI AI · RTGY", w / 2, 130);
-
-      const scale = 0.82 + 0.18 * Math.min(1, elapsed / 0.35);
-      ctx.save();
-      ctx.translate(w / 2, h * 0.34);
-      ctx.scale(scale, scale);
-      ctx.font = `900 ${curHeader.length > 10 ? 52 : 74}px system-ui, sans-serif`;
-      if (Math.random() < 0.12) {
-        ctx.fillStyle = "#22c55e"; ctx.fillText(curHeader, -7, 0);
-        ctx.fillStyle = "#38bdf8"; ctx.fillText(curHeader, 7, 0);
-      }
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(curHeader, 0, 0);
-      ctx.font = "700 30px system-ui, sans-serif";
-      ctx.fillStyle = accent;
-      ctx.fillText(`HOKI ${Math.round(curScore * Math.min(1, elapsed / 0.9))}%`, 0, 74);
-      ctx.restore();
+      ctx.fillStyle = "#fff"; ctx.font = "900 74px system-ui, sans-serif";
+      ctx.fillText(curName, w / 2, h * 0.34);
+      ctx.fillStyle = accent; ctx.font = "700 30px system-ui, sans-serif";
+      ctx.fillText(`HOKI ${Math.round(curScore * Math.min(1, elapsed / 0.9))}%`, w / 2, h * 0.34 + 74);
 
       const typed = curLine.slice(0, Math.floor(Math.min(curLine.length, elapsed * 34)));
-      ctx.font = "700 38px system-ui, sans-serif";
-      const lines = wrapLines(typed, w - 120);
-      ctx.fillStyle = "#e8ecea";
-      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.64 + i * 54));
+      ctx.fillStyle = "#e8ecea"; ctx.font = "700 38px system-ui, sans-serif";
+      wrapLines(typed, w - 120).forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.64 + i * 54));
 
-      ctx.font = "600 22px system-ui, sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.fillText("RTGY · WA Channel Update", w / 2, h - 65);
+      ctx.fillStyle = "rgba(255,255,255,0.45)"; ctx.font = "600 22px system-ui, sans-serif";
+      ctx.fillText(role === "developer" ? "HOST · ARIK[TGY]" : "AI-EL STUDIO", w / 2, h - 65);
       ctx.restore();
-      requestAnimationFrame(render);
+      requestAnimationFrame(renderMotion);
     }
 
-    document.getElementById("playBtn").addEventListener("click", runRoast);
-    document.getElementById("name").addEventListener("keydown", (e) => { if (e.key === "Enter") runRoast(); });
+    document.getElementById("playBtn").addEventListener("click", () => playMotion(true));
+    document.getElementById("replayBtn").addEventListener("click", () => playMotion(false));
     document.getElementById("copyBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(`${curHeader} [Hoki ${curScore}%]: "${curLine}"`);
+      navigator.clipboard?.writeText(`${curName} [Hoki ${curScore}%]: "${curLine}"`);
       const b = document.getElementById("copyBtn"); b.textContent = "Tersalin!";
       setTimeout(() => b.textContent = "Copy Teks", 1200);
     });
     document.getElementById("snapBtn").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.download = `rtgy-ai-${curHeader.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.download = `aiel-${curName.toLowerCase().replace(/\s+/g, "-")}.png`;
       a.href = canvas.toDataURL("image/png"); a.click();
     });
 
-    updateShare();
-    requestAnimationFrame(render);
+    (function init() {
+      const saved = localStorage.getItem(SESSION_KEY);
+      const users = getUsers();
+      if (saved && users[saved]) enterApp(users[saved], true);
+      requestAnimationFrame(renderMotion);
+    })();
   </script>
 </body>
 </html>
